@@ -1,11 +1,73 @@
+import { Award, ShieldCheck } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+
+const certifications = [
+  {
+    title: "ISO Certification",
+    description:
+      "Adherence to internationally recognized quality management standards, ensuring systematic process control and continuous improvement.",
+  },
+  {
+    title: "BIS Certification",
+    description:
+      "Compliance with the Bureau of Indian Standards, confirming product safety and quality for domestic distribution.",
+  },
+];
+
 const Certifications = () => {
   return (
-    <div className="container py-16">
-      <h1 className="text-3xl font-bold text-primary">Certifications</h1>
-      <p className="mt-4 text-muted-foreground">
-        ISO, BIS, and compliance standards — content coming soon.
-      </p>
-    </div>
+    <>
+      {/* HERO */}
+      <section className="bg-primary py-20 md:py-28">
+        <div className="container max-w-3xl text-center">
+          <h1 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-5xl">
+            Certifications &amp; Compliance
+          </h1>
+          <p className="mt-4 text-lg text-primary-foreground/80">
+            Aligned with recognized national and international quality standards.
+          </p>
+        </div>
+      </section>
+
+      {/* CERTIFICATION DETAILS */}
+      <section className="py-20 md:py-28">
+        <div className="container space-y-12">
+          <div className="mx-auto max-w-2xl space-y-4 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent">
+              <ShieldCheck className="h-7 w-7 text-primary" />
+            </div>
+            <p className="leading-relaxed text-muted-foreground">
+              Borivli Rubber Works adheres to established manufacturing standards to
+              ensure product safety, durability, and compliance.
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-3xl gap-8 sm:grid-cols-2">
+            {certifications.map((cert) => (
+              <Card
+                key={cert.title}
+                className="border bg-card shadow-sm transition-shadow hover:shadow-md"
+              >
+                <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-secondary">
+                    <Award className="h-10 w-10 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground">{cert.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {cert.description}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <p className="mx-auto max-w-xl text-center text-sm text-muted-foreground">
+            Each certification reflects adherence to defined safety and quality
+            protocols, supporting both domestic and international market requirements.
+          </p>
+        </div>
+      </section>
+    </>
   );
 };
 
