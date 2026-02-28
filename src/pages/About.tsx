@@ -1,9 +1,20 @@
 import { Link } from "react-router-dom";
-import { Droplets, Layers, Cog, Eye, Target } from "lucide-react";
+import {
+  Droplets,
+  Layers,
+  Cog,
+  Eye,
+  Target,
+  Settings2,
+  ShieldCheck,
+  Globe,
+  Handshake,
+} from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-import machineryImg from "@/assets/about-machinery.jpg";
+import facilityImg from "@/assets/about-facility-wide.jpg";
+import machineryImg from "@/assets/about-machinery-closeup.jpg";
 import mapImg from "@/assets/global-map.jpg";
 
 const techColumns = [
@@ -11,28 +22,53 @@ const techColumns = [
     icon: Droplets,
     title: "Dipping Technology",
     description:
-      "Our original manufacturing process, refined over decades to produce consistent, high-quality rubber products.",
+      "Refined rubber dipping processes producing consistent, high-quality latex and silicone components with uniform wall thickness and material integrity.",
   },
   {
     icon: Layers,
     title: "Compression Molding",
     description:
-      "Precision-controlled compression techniques that deliver superior durability and dimensional accuracy.",
+      "Precision-controlled compression techniques delivering superior dimensional accuracy and structural durability across high-volume production runs.",
   },
   {
     icon: Cog,
     title: "Injection Molding",
     description:
-      "State-of-the-art injection systems enabling high-volume production with exacting quality standards.",
+      "State-of-the-art injection systems enabling rapid, repeatable production with tight tolerances and minimal material waste.",
   },
 ];
 
-const certBadges = ["ISO 9001 : 2015", "BIS Certified", "CE Marking", "FDA Compliant"];
+const differentiators = [
+  {
+    icon: Settings2,
+    title: "Precision Engineering",
+    description:
+      "Every product is manufactured with tight tolerances and rigorous in-process checks to ensure consistent output quality.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Compliance & Safety Standards",
+    description:
+      "Our processes align with ISO 9001, BIS, CE, and FDA requirements—ensuring products meet recognized safety benchmarks.",
+  },
+  {
+    icon: Globe,
+    title: "Export Expertise",
+    description:
+      "Proven experience navigating international regulatory requirements and logistics across diverse global markets.",
+  },
+  {
+    icon: Handshake,
+    title: "Long-Term Distributor Partnerships",
+    description:
+      "We build sustained relationships with distributors, offering reliable supply, consistent quality, and responsive support.",
+  },
+];
 
 const About = () => {
   return (
     <>
-      {/* PAGE HEADER */}
+      {/* HERO */}
       <section className="bg-primary py-20 md:py-28">
         <div className="container max-w-3xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-5xl">
@@ -44,48 +80,42 @@ const About = () => {
         </div>
       </section>
 
-      {/* SECTION 1 – OUR STORY */}
+      {/* WHO WE ARE */}
       <section className="py-20 md:py-28">
-        <div className="container grid items-center gap-12 md:grid-cols-2">
-          <div className="space-y-6">
+        <div className="container space-y-8">
+          <div className="mx-auto max-w-2xl space-y-4 text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              A Legacy Built on Precision and Trust
+              Who We Are
             </h2>
             <p className="leading-relaxed text-muted-foreground">
-              Established in 1966, Borivli Rubber Works (BRW) began its journey
-              with specialized rubber dipping processes. Over the decades, we
-              evolved alongside industry advancements, expanding into
-              compression molding and injection molding technologies.
-            </p>
-            <p className="leading-relaxed text-muted-foreground">
-              Our commitment to quality, safety, and innovation has positioned
-              BRW as a trusted manufacturer of infant feeding and baby care
-              products across domestic and international markets.
+              Borivli Rubber Works (BRW) is a dedicated manufacturer of infant
+              feeding bottles, nipples, and baby oral hygiene products. Operating
+              from a fully equipped production facility, we serve both domestic
+              retailers and international distributors with a product range built
+              on reliability, safety, and operational consistency.
             </p>
           </div>
           <div className="overflow-hidden rounded-lg shadow-lg">
             <img
-              src={machineryImg}
-              alt="BRW factory production line with modern molding machinery"
-              className="h-full w-full object-cover"
+              src={facilityImg}
+              alt="BRW manufacturing facility overview"
+              className="h-64 w-full object-cover md:h-96"
             />
           </div>
         </div>
       </section>
 
-      {/* SECTION 2 – MANUFACTURING EVOLUTION */}
+      {/* MANUFACTURING CAPABILITIES */}
       <section className="bg-secondary py-20 md:py-28">
-        <div className="container space-y-12 text-center">
-          <div className="mx-auto max-w-2xl space-y-4">
+        <div className="container space-y-12">
+          <div className="mx-auto max-w-2xl space-y-4 text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Evolving with Technology
+              Advanced Manufacturing Capabilities
             </h2>
             <p className="text-muted-foreground">
-              From traditional rubber dipping to advanced compression and
-              injection molding systems, our facilities are equipped with modern
-              machinery that ensures consistency, precision, and durability in
-              every product. Each manufacturing stage follows strict quality
-              control protocols to maintain international safety standards.
+              Our facility integrates three core manufacturing processes, each
+              supported by stringent quality control protocols and modern
+              equipment calibrated for precision and durability.
             </p>
           </div>
 
@@ -109,84 +139,87 @@ const About = () => {
               </Card>
             ))}
           </div>
+
+          <div className="overflow-hidden rounded-lg shadow-lg">
+            <img
+              src={machineryImg}
+              alt="Close-up of precision molding machinery at BRW"
+              className="h-64 w-full object-cover md:h-80"
+            />
+          </div>
         </div>
       </section>
 
-      {/* SECTION 3 – VISION & MISSION */}
+      {/* WHAT SETS US APART */}
       <section className="py-20 md:py-28">
-        <div className="container grid gap-12 md:grid-cols-2">
-          <div className="space-y-6 rounded-lg border bg-card p-8 shadow-sm">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent">
-              <Eye className="h-7 w-7 text-primary" />
-            </div>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">
-              Our Vision
-            </h2>
-            <p className="leading-relaxed text-muted-foreground">
-              To be a globally recognized manufacturer of infant feeding and
-              baby care products known for reliability, safety, and
-              manufacturing excellence.
-            </p>
-          </div>
-
-          <div className="space-y-6 rounded-lg border bg-card p-8 shadow-sm">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent">
-              <Target className="h-7 w-7 text-primary" />
-            </div>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">
-              Our Mission
-            </h2>
-            <p className="leading-relaxed text-muted-foreground">
-              To deliver high-quality, compliant, and innovative baby care
-              solutions while maintaining strict quality standards and long-term
-              partnerships with distributors worldwide.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4 – QUALITY COMMITMENT */}
-      <section className="bg-accent py-20 md:py-28">
-        <div className="container space-y-10 text-center">
-          <div className="mx-auto max-w-2xl space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Commitment to Quality &amp; Compliance
-            </h2>
-            <p className="text-muted-foreground">
-              At BRW, quality is not a process—it is a foundation. Our products
-              are manufactured under controlled environments aligned with
-              recognized national and international standards, including ISO and
-              BIS certifications. We ensure every product is safe, durable, and
-              designed with infant well-being in mind.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            {certBadges.map((label) => (
-              <div
-                key={label}
-                className="flex h-20 items-center justify-center rounded-lg border bg-card px-8 shadow-sm"
-              >
-                <span className="text-sm font-semibold tracking-wide text-foreground">
-                  {label}
-                </span>
+        <div className="container space-y-12">
+          <h2 className="text-center text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+            What Sets Us Apart
+          </h2>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {differentiators.map((item) => (
+              <div key={item.title} className="space-y-3 text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent">
+                  <item.icon className="h-7 w-7 text-primary" />
+                </div>
+                <h3 className="text-base font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 5 – GLOBAL REACH */}
+      {/* VISION & MISSION */}
+      <section className="bg-accent py-20 md:py-28">
+        <div className="container grid gap-12 md:grid-cols-2">
+          <div className="space-y-6 rounded-lg border bg-card p-8 shadow-sm">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
+              <Eye className="h-7 w-7 text-primary" />
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              Our Vision
+            </h2>
+            <p className="leading-relaxed text-muted-foreground">
+              To be a globally recognized manufacturer of infant care products,
+              setting benchmarks in reliability, safety, and manufacturing
+              precision.
+            </p>
+          </div>
+
+          <div className="space-y-6 rounded-lg border bg-card p-8 shadow-sm">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
+              <Target className="h-7 w-7 text-primary" />
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              Our Mission
+            </h2>
+            <p className="leading-relaxed text-muted-foreground">
+              To deliver compliant, high-quality baby care solutions through
+              continuous process improvement, while building long-term
+              partnerships with distributors worldwide.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* GLOBAL REACH */}
       <section className="py-20 md:py-28">
         <div className="container grid items-center gap-12 md:grid-cols-2">
           <div className="space-y-6">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Serving Markets Worldwide
+              Global Reach
             </h2>
             <p className="leading-relaxed text-muted-foreground">
-              With exports to the Middle East, USA, Israel, Russia, and South
-              Africa, Borivli Rubber Works continues to expand its global
-              presence while maintaining consistent quality across all markets.
+              BRW exports infant feeding and baby care products to key
+              international markets including the Middle East, USA, Israel,
+              Russia, and South Africa. Our export operations are built on
+              reliable supply chains, regulatory compliance, and trusted
+              distributor partnerships.
             </p>
             <Button asChild>
               <Link to="/export">Explore Export Markets</Link>
