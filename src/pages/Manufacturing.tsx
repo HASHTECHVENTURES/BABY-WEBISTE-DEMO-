@@ -1,11 +1,133 @@
+import { Droplets, Layers, Cog, ShieldCheck, ClipboardCheck, Factory } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+
+import facilityImg from "@/assets/about-facility-wide.jpg";
+import machineryImg from "@/assets/about-machinery-closeup.jpg";
+
+const processes = [
+  {
+    icon: Droplets,
+    title: "Dipping Technology",
+    description:
+      "Our foundational process refined over decades to produce high-quality rubber components with consistency and durability.",
+  },
+  {
+    icon: Layers,
+    title: "Compression Molding",
+    description:
+      "Precision-controlled molding techniques delivering dimensional accuracy and structural reliability.",
+  },
+  {
+    icon: Cog,
+    title: "Injection Molding",
+    description:
+      "Advanced injection systems enabling efficient production with exacting quality standards.",
+  },
+];
+
 const Manufacturing = () => {
   return (
-    <div className="container py-16">
-      <h1 className="text-3xl font-bold text-primary">Manufacturing</h1>
-      <p className="mt-4 text-muted-foreground">
-        Factory overview, QC systems, and capabilities — content coming soon.
-      </p>
-    </div>
+    <>
+      {/* HERO */}
+      <section className="bg-primary py-20 md:py-28">
+        <div className="container max-w-3xl text-center">
+          <h1 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-5xl">
+            Manufacturing Excellence
+          </h1>
+          <p className="mt-4 text-lg text-primary-foreground/80">
+            Advanced processes built on precision, consistency, and quality control.
+          </p>
+        </div>
+      </section>
+
+      {/* FACILITY OVERVIEW */}
+      <section className="py-20 md:py-28">
+        <div className="container space-y-8">
+          <div className="mx-auto max-w-2xl space-y-4 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent">
+              <Factory className="h-7 w-7 text-primary" />
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+              Our Manufacturing Facility
+            </h2>
+            <p className="leading-relaxed text-muted-foreground">
+              Borivli Rubber Works operates a structured manufacturing facility equipped
+              with modern machinery and controlled production environments. Our
+              infrastructure supports scalable production while maintaining strict
+              quality benchmarks.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-lg shadow-lg">
+            <img
+              src={facilityImg}
+              alt="BRW manufacturing facility overview"
+              className="h-64 w-full object-cover md:h-96"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* CORE PROCESSES */}
+      <section className="bg-secondary py-20 md:py-28">
+        <div className="container space-y-12">
+          <h2 className="text-center text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+            Core Manufacturing Processes
+          </h2>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {processes.map((proc) => (
+              <Card
+                key={proc.title}
+                className="border-none bg-card shadow-md transition-shadow hover:shadow-lg"
+              >
+                <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent">
+                    <proc.icon className="h-7 w-7 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground">{proc.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {proc.description}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="overflow-hidden rounded-lg shadow-lg">
+            <img
+              src={machineryImg}
+              alt="Close-up of precision molding machinery"
+              className="h-64 w-full object-cover md:h-80"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* QUALITY CONTROL */}
+      <section className="py-20 md:py-28">
+        <div className="container grid items-center gap-12 md:grid-cols-2">
+          <div className="flex items-center justify-center">
+            <div className="flex h-40 w-40 items-center justify-center rounded-full bg-accent">
+              <ClipboardCheck className="h-20 w-20 text-primary" />
+            </div>
+          </div>
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+              Quality Control &amp; Inspection
+            </h2>
+            <p className="leading-relaxed text-muted-foreground">
+              Every production stage follows systematic inspection protocols. Materials
+              are evaluated for safety and compliance, and finished products undergo
+              structured quality checks before distribution.
+            </p>
+            <p className="leading-relaxed text-muted-foreground">
+              Our commitment to quality ensures consistent performance across domestic
+              and international markets.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 
