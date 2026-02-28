@@ -71,14 +71,14 @@ const Index = () => {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-primary">
+      <section className="relative overflow-hidden" style={{ backgroundColor: 'hsl(326, 24%, 44%)' }}>
         <div className="absolute inset-0">
           <img
             src={heroImg}
             alt="Mother feeding baby with a premium feeding bottle"
             className="h-full w-full object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/60" />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, hsla(326, 24%, 44%, 0.9), hsla(326, 24%, 44%, 0.6))' }} />
         </div>
 
         <div className="container relative z-10 flex flex-col items-start justify-center gap-6 py-24 md:py-36">
@@ -86,23 +86,23 @@ const Index = () => {
             Trusted Infant Care Manufacturer Since 1966
           </Badge>
 
-          <h1 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-primary-foreground md:text-5xl">
+          <h1 className="font-serif max-w-2xl text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">
             Borivli Rubber Works – Trusted Infant Care Manufacturer Since 1966
           </h1>
 
-          <p className="max-w-xl text-base text-primary-foreground/80 md:text-lg">
+          <p className="max-w-xl text-base text-white/80 md:text-lg">
             Manufacturers of high-quality infant feeding bottles, nipples, and
             baby oral hygiene products designed with safety, precision, and care.
           </p>
 
           <div className="flex flex-wrap gap-4 pt-2">
-            <Button size="lg" variant="secondary" asChild>
+            <Button size="lg" variant="secondary" className="rounded-full" asChild>
               <Link to="/products">Explore Products</Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+              className="rounded-full border-white/30 text-white hover:bg-white/10"
               asChild
             >
               <Link to="/contact">Partner With Us</Link>
