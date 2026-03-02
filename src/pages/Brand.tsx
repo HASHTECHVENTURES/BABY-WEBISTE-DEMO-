@@ -143,27 +143,31 @@ const Brand = () => {
         className="transition-opacity duration-700"
         style={{ opacity: loaded ? 1 : 0 }}
       >
-        {/* ─── SECTION 1 — HERO (100vh) ─── */}
+        {/* ─── LOGO BANNER ─── */}
         <section
-          className="relative flex min-h-screen items-center overflow-hidden"
+          className="flex items-center justify-center pt-28 pb-10"
+          style={{ background: CREAM }}
+        >
+          <img
+            src={mapaLogoFull}
+            alt="BRW MA & PA Logo"
+            className="h-32 w-auto object-contain md:h-40 lg:h-48"
+            style={{ filter: "invert(1)" }}
+          />
+        </section>
+
+        {/* ─── SECTION 1 — HERO ─── */}
+        <section
+          className="relative flex items-center overflow-hidden py-16 md:py-24"
           style={{ background: `linear-gradient(135deg, ${CREAM} 0%, ${BLUSH} 50%, ${ROSE} 100%)` }}
         >
-          <div className="container grid items-center gap-12 py-20 md:grid-cols-[55fr_45fr]">
+          <div className="container grid items-center gap-12 md:grid-cols-[55fr_45fr]">
             {/* Left */}
             <div
               data-reveal
               className="space-y-7 transition-all duration-700"
               style={{ opacity: 0, transform: "translateY(40px)" }}
             >
-              {/* Brand logo */}
-              <div className="mb-2">
-                <img
-                  src={mapaLogoFull}
-                  alt="BRW MA & PA Logo"
-                  className="h-28 w-auto object-contain md:h-36 lg:h-40"
-                  style={{ filter: "invert(1)" }}
-                />
-              </div>
 
               {/* pill badge */}
               <span
