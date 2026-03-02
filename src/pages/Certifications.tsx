@@ -18,13 +18,13 @@ const certifications = [
 const Certifications = () => {
   return (
     <>
-      {/* HERO */}
-      <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
-        <div className="absolute inset-0">
-          <img src={certificationsHeroBg} alt="" className="h-full w-full object-cover" />
+      {/* HERO — text on right */}
+      <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center justify-end">
+        <div className="absolute inset-0 overflow-hidden">
+          <img src={certificationsHeroBg} alt="" className="page-hero-img" />
         </div>
-        <div className="container relative max-w-3xl text-center py-20 md:py-28">
-          <h1 className="text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
+        <div className="relative z-10 w-full max-w-md px-6 py-20 text-right md:px-10 md:py-28 lg:pr-[80px] lg:pl-0">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
             Certifications &amp; Compliance
           </h1>
           <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">

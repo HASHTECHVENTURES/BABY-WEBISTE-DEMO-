@@ -47,13 +47,13 @@ const articles = [
 const ParentingGuide = () => {
   return (
     <>
-      {/* HERO */}
+      {/* HERO — text on left */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
-        <div className="absolute inset-0">
-          <img src={parentingGuideHeroBg} alt="" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 overflow-hidden">
+          <img src={parentingGuideHeroBg} alt="" className="page-hero-img" />
         </div>
-        <div className="container relative max-w-3xl text-center py-20 md:py-28">
-          <h1 className="text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
+        <div className="relative z-10 w-full max-w-md px-6 py-20 text-left md:px-10 md:py-28 lg:pl-[80px] lg:pr-0">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
             Parenting Guide
           </h1>
           <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">

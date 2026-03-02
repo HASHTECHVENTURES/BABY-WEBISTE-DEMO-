@@ -14,23 +14,17 @@ const features = [
 const OralHygiene = () => {
   return (
     <>
-      {/* HERO */}
+      {/* HERO — content on left side */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
-        <div className="absolute inset-0">
-          <img src={oralHygieneHeroBg} alt="" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 overflow-hidden">
+          <img src={oralHygieneHeroBg} alt="" className="page-hero-img" />
         </div>
-        <div className="container relative max-w-3xl text-center py-20 md:py-28">
-          <h1 className="text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
+        <div className="relative z-10 w-full max-w-md px-6 py-20 text-left md:px-10 md:py-28 lg:pl-[80px] lg:pr-0">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
             Infant Oral Hygiene Solutions
           </h1>
           <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">
             Safe, gentle, and thoughtfully designed products to support early dental care.
-          </p>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-primary/60">
-            Early oral care plays a vital role in supporting healthy dental development.
-            Our oral hygiene range is designed specifically for infants, combining safety,
-            comfort, and material reliability. Manufactured under strict quality controls,
-            these products introduce healthy habits from the earliest stages.
           </p>
         </div>
       </section>

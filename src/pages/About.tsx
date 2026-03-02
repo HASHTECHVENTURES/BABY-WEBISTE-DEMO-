@@ -71,9 +71,8 @@ const About = () => {
     <>
       {/* HERO */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
-        <div className="absolute inset-0">
-          <img src={aboutHeroBg} alt="" className="h-full w-full object-cover" />
-          
+        <div className="absolute inset-0 overflow-hidden">
+          <img src={aboutHeroBg} alt="" className="page-hero-img" />
         </div>
         <div className="container relative flex justify-end">
           <div className="max-w-xl text-right py-20 md:py-28">

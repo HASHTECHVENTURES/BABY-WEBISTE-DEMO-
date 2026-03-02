@@ -30,13 +30,13 @@ const Contact = () => {
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
-        <div className="absolute inset-0">
-          <img src={contactHeroBg} alt="" className="h-full w-full object-cover" />
+      {/* HERO — text middle center */}
+      <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center justify-center">
+        <div className="absolute inset-0 overflow-hidden">
+          <img src={contactHeroBg} alt="" className="page-hero-img" />
         </div>
-        <div className="container relative max-w-3xl text-center py-20 md:py-28">
-          <h1 className="text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
+        <div className="container relative z-10 max-w-3xl text-center py-20 md:py-28">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
             Contact Us
           </h1>
           <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">
