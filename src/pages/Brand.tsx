@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero-mother-baby.jpg";
 import careTrustImg from "@/assets/brand-care-trust.jpg";
 import manufacturingImg from "@/assets/brand-manufacturing.jpg";
+import mapaLogo from "@/assets/brw-mapa-logo.png";
 
 const products = [
   {
@@ -81,6 +82,8 @@ const Brand = () => {
             className="space-y-6 transition-all duration-700"
             style={{ opacity: 0, transform: "translateY(40px)" }}
           >
+            <img src={mapaLogo} alt="MA & PA Logo" className="h-16 w-16 rounded-xl object-contain" />
+
             <span
               className="inline-block font-body text-xs uppercase tracking-[0.12em]"
               style={{ color: "#c9a84c" }}
