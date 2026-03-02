@@ -7,6 +7,9 @@ import HeroSection from "@/components/hero/HeroSection";
 import factoryImg from "@/assets/factory-manufacturing.jpg";
 import brandImg from "@/assets/brand-mapa.jpg";
 import mapImg from "@/assets/global-map.jpg";
+import categoryBottlesImg from "@/assets/category-feeding-bottles.png";
+import categoryNipplesImg from "@/assets/category-nipples.png";
+import categoryOralImg from "@/assets/category-oral-hygiene.png";
 
 /* ------------------------------------------------------------------ */
 /*  DATA                                                               */
@@ -16,18 +19,21 @@ const categories = [
   {
     icon: Baby,
     title: "Feeding Bottles",
+    image: categoryBottlesImg,
     description:
       "Safe, BPA-free feeding bottles designed for comfort, durability, and anti-colic performance.",
   },
   {
     icon: Droplets,
     title: "Nipples",
+    image: categoryNipplesImg,
     description:
       "High-quality silicone and rubber nipples crafted for natural flow and safety.",
   },
   {
     icon: SmilePlus,
     title: "Oral Hygiene",
+    image: categoryOralImg,
     description:
       "Gentle baby oral brushes designed to support early dental care and healthy smiles.",
   },
@@ -123,6 +129,13 @@ const Index = () => {
                 className="border-none bg-card shadow-md transition-shadow hover:shadow-lg"
               >
                 <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+                  <div className="h-40 w-full overflow-hidden rounded-lg">
+                    <img
+                      src={cat.image}
+                      alt={cat.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                   <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent">
                     <cat.icon className="h-7 w-7 text-primary" />
                   </div>
