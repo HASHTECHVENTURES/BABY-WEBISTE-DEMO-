@@ -79,7 +79,7 @@ const HeroSection = () => {
       <div className="hero-particle" style={{ top: '75%', left: '40%', animationDelay: '1s' }} />
 
       {/* ── Content ── */}
-      <div className="container relative z-10 flex flex-col items-start justify-center gap-6 pt-32 pb-24 md:py-0">
+      <div className="container relative z-10 flex flex-col items-start justify-center gap-6 pt-[120px] pb-24 md:pt-[120px]">
         {/* Gold line accent */}
         <div
           className="hero-stagger-1"
@@ -102,14 +102,11 @@ const HeroSection = () => {
         {/* Headline */}
         <h1 className="max-w-3xl">
           <span className="hero-stagger-1 block font-display text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl lg:text-7xl">
-            Borivli Rubber Works –
+            Crafting{" "}
+            <span style={{ color: '#c9a84c' }}>Safe</span>
           </span>
           <span className="hero-stagger-2 block font-display text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl lg:text-7xl">
-            Trusted Infant Care
-          </span>
-          <span className="hero-stagger-3 block font-display text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl lg:text-7xl">
-            Manufacturer Since{" "}
-            <span style={{ color: '#c9a84c' }}>1966</span>
+            Infant Care Products
           </span>
         </h1>
 
