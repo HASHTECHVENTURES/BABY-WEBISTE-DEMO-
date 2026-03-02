@@ -5,6 +5,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
+// Product images
+import feedingBottleWide1 from "@/assets/products/feeding-bottle-wide-1.jpg";
+import feedingBottleWide2 from "@/assets/products/feeding-bottle-wide-2.jpg";
+import feedingBottleCurvy from "@/assets/products/feeding-bottle-curvy.jpg";
+import siliconeNippleStd from "@/assets/products/silicone-nipple-std.jpg";
+import siliconeNippleWide from "@/assets/products/silicone-nipple-wide.jpg";
+import nippleShield from "@/assets/products/nipple-shield.jpg";
+import bottleBrush from "@/assets/products/bottle-brush.jpg";
+
 /* ------------------------------------------------------------------ */
 /*  PRODUCT DATA                                                       */
 /* ------------------------------------------------------------------ */
@@ -15,18 +24,21 @@ const feedingBottles = [
     features: ["Anti-colic venting system", "Ergonomic grip design"],
     material: "BPA-free polypropylene",
     age: "0–6 months",
+    image: feedingBottleCurvy,
   },
   {
     name: "Standard Feeding Bottle – 250 ml",
     features: ["Wide-neck opening for easy cleaning", "Graduated volume markings"],
     material: "BPA-free polypropylene",
     age: "6–18 months",
+    image: feedingBottleWide1,
   },
   {
     name: "Premium Feeding Bottle – 150 ml",
     features: ["Natural-flow nipple compatibility", "Leak-resistant cap"],
     material: "BPA-free polypropylene with silicone nipple",
     age: "0–12 months",
+    image: feedingBottleWide2,
   },
 ];
 
@@ -36,18 +48,21 @@ const nipples = [
     features: ["Ultra-soft silicone construction", "Anti-collapse design"],
     material: "Medical-grade silicone",
     age: "0–3 months",
+    image: siliconeNippleStd,
   },
   {
     name: "Silicone Nipple – Medium Flow",
     features: ["Natural latch-on shape", "Consistent flow rate"],
     material: "Medical-grade silicone",
     age: "3–6 months",
+    image: siliconeNippleWide,
   },
   {
     name: "Rubber Nipple – Universal Fit",
     features: ["Durable natural rubber compound", "Compatible with standard bottles"],
     material: "Natural rubber",
     age: "0–12 months",
+    image: nippleShield,
   },
 ];
 
@@ -57,6 +72,7 @@ const oralHygiene = [
     features: ["Soft bristle design for gentle cleaning", "Ergonomic parent-grip handle"],
     material: "Food-grade silicone bristles with PP handle",
     age: "6 months and above",
+    image: bottleBrush,
   },
 ];
 
@@ -69,13 +85,14 @@ interface Product {
   features: string[];
   material: string;
   age: string;
+  image: string;
 }
 
 const ProductCard = ({ product }: { product: Product }) => (
   <Card className="border bg-card shadow-sm transition-shadow hover:shadow-md">
     <CardContent className="space-y-4 p-6">
-      <div className="flex h-40 items-center justify-center rounded-md bg-secondary">
-        <span className="text-xs text-muted-foreground">Product Image</span>
+      <div className="flex h-40 items-center justify-center rounded-md bg-secondary overflow-hidden">
+        <img src={product.image} alt={product.name} className="h-full w-full object-cover" loading="lazy" />
       </div>
       <h3 className="text-base font-semibold text-foreground">{product.name}</h3>
       <ul className="space-y-1">

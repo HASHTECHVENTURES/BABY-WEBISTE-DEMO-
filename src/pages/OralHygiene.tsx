@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { SmilePlus, ShieldCheck, Heart, BookOpen } from "lucide-react";
 import oralHygieneHeroBg from "@/assets/oral-hygiene-hero-bg.jpg";
+import bottleBrush from "@/assets/products/bottle-brush.jpg";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -64,8 +65,8 @@ const OralHygiene = () => {
 
           <Card className="border bg-card shadow-sm">
             <CardContent className="p-6">
-              <div className="flex h-64 items-center justify-center rounded-md bg-secondary">
-                <span className="text-sm text-muted-foreground">Product Image</span>
+              <div className="flex h-64 items-center justify-center rounded-md bg-secondary overflow-hidden">
+                <img src={bottleBrush} alt="Baby Oral Brush" className="h-full w-full object-cover" loading="lazy" />
               </div>
               <div className="mt-4 space-y-1 text-sm text-muted-foreground">
                 <p><span className="font-medium text-foreground">Material:</span> Food-grade silicone bristles with PP handle</p>
