@@ -47,7 +47,12 @@ const Header = () => {
         {/* Logo */}
         <Link to={isBrandPage ? "/brand" : "/"} className={cn("flex items-center gap-2 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
           {isBrandPage ? (
-            <img src={mapaLogoTransparent} alt="MA & PA Logo" className={cn("object-contain transition-all duration-500", scrolled ? "h-14" : "h-16")} />
+            <img
+              src={mapaLogoTransparent}
+              alt="MA & PA Logo"
+              className={cn("object-contain transition-all duration-500", scrolled ? "h-14" : "h-16")}
+              style={{ filter: "brightness(0) saturate(100%)", opacity: 0.95 }}
+            />
           ) : (
             <div className="flex flex-col leading-tight">
               <span className="font-display text-xl font-bold tracking-tight" style={{ color: '#1a1f36' }}>
