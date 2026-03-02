@@ -271,7 +271,7 @@ const Index = () => {
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img src={ctaBgImg} alt="" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-primary/85" />
+          <div className="absolute inset-0" style={{ background: 'rgba(26, 31, 54, 0.88)' }} />
         </div>
         <div className="container relative mx-auto max-w-2xl space-y-6 text-center">
           <h2 className="text-2xl font-bold tracking-tight text-primary-foreground md:text-3xl">
@@ -288,7 +288,7 @@ const Index = () => {
             <Button
               size="lg"
               variant="outline"
-              className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+              className="border-white/40 text-white hover:bg-white/10"
               asChild
             >
               <Link to="/contact">Contact Us</Link>
