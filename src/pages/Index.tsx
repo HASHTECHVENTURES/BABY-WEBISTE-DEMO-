@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { Baby, Factory, ShieldCheck, Globe, Award, Droplets, SmilePlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import HeroSection from "@/components/hero/HeroSection";
 
 import factoryImg from "@/assets/factory-manufacturing.jpg";

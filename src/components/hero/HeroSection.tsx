@@ -17,7 +17,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen overflow-hidden flex items-center">
+    <section className="relative min-h-screen overflow-hidden flex items-end">
       {/* ── Parallax Background ── */}
       <div ref={bgRef} className="absolute inset-0 will-change-transform" style={{ top: '-10%', bottom: '-10%' }}>
         <img
@@ -40,6 +40,14 @@ const HeroSection = () => {
         className="absolute inset-0"
         style={{
           background: 'linear-gradient(to left, rgba(120,50,70,0.25), transparent 50%)',
+        }}
+      />
+
+      {/* ── Overlay Layer: Darken bottom only for text readability ── */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'linear-gradient(to top, rgba(10,15,40,0.70) 0%, transparent 50%)',
         }}
       />
 
@@ -78,42 +86,27 @@ const HeroSection = () => {
       <div className="hero-particle" style={{ top: '35%', right: '35%', animationDelay: '4s' }} />
       <div className="hero-particle" style={{ top: '75%', left: '40%', animationDelay: '1s' }} />
 
-      {/* ── Content ── */}
-      <div className="container relative z-10 flex flex-col items-start justify-center gap-6 pt-[120px] pb-24 md:pt-[120px]">
-        {/* Gold line accent */}
-        <div
-          className="hero-stagger-1"
-          style={{ width: '80px', height: '2px', backgroundColor: '#c9a84c' }}
-        />
-
+      {/* ── Content (bottom left) ── */}
+      <div
+        className="relative z-10 flex w-full max-w-2xl flex-col items-start gap-5 pl-6 pb-12 pt-[120px] md:pl-12 md:pb-16 lg:pl-[80px] lg:pb-[80px]"
+      >
         {/* Badge */}
-        <div className="hero-stagger-1 hero-badge-shimmer relative overflow-hidden rounded-full px-5 py-1.5"
-          style={{
-            border: '1px solid #c9a84c',
-            color: '#c9a84c',
-            background: 'rgba(201,168,76,0.08)',
-          }}
+        <div
+          className="hero-stagger-1 rounded-full border px-4 py-1.5 font-body text-xs font-medium tracking-wide"
+          style={{ borderColor: '#c9a84c', color: '#c9a84c', background: 'rgba(201,168,76,0.08)' }}
         >
-          <span className="font-body text-xs font-medium tracking-wide">
-            Trusted Infant Care Manufacturer Since 1966
-          </span>
+          Since 1966
         </div>
 
         {/* Headline */}
-        <h1 className="max-w-3xl">
-          <span className="hero-stagger-1 block font-display text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl lg:text-7xl">
-            Crafting{" "}
-            <span style={{ color: '#c9a84c' }}>Safe</span>
-          </span>
-          <span className="hero-stagger-2 block font-display text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl lg:text-7xl">
-            Infant Care Products
-          </span>
+        <h1 className="hero-stagger-1 w-full text-left font-display text-3xl font-bold leading-[1.2] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+          Every Sip. Every Smile.{" "}
+          <span style={{ color: '#c9a84c' }}>Every First.</span>
         </h1>
 
         {/* Subtext */}
-        <p className="hero-stagger-4 max-w-xl font-body text-base leading-[1.75] text-white/80 md:text-lg">
-          Manufacturers of high-quality infant feeding bottles, nipples, and
-          baby oral hygiene products designed with safety, precision, and care.
+        <p className="hero-stagger-4 max-w-xl font-body text-base leading-[1.6] text-white/90 md:text-lg">
+          High-quality infant feeding bottles, nipples, and baby oral hygiene products — crafted with safety, precision, and care since 1966.
         </p>
 
         {/* Buttons */}
