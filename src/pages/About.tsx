@@ -73,14 +73,14 @@ const About = () => {
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
         <div className="absolute inset-0">
           <img src={aboutHeroBg} alt="" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-[rgba(26,31,54,0.35)]" />
+          
         </div>
         <div className="container relative flex justify-end">
           <div className="max-w-xl text-right py-20 md:py-28">
-            <h1 className="font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
               About Borivli Rubber Works
             </h1>
-            <p className="mt-4 text-lg text-white/80">
+            <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">
               Manufacturing Excellence in Infant Care Since 1966
             </p>
           </div>
