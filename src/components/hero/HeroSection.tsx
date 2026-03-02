@@ -23,7 +23,7 @@ const HeroSection = () => {
         <img
           src={heroImg}
           alt="Mother feeding baby with a premium feeding bottle"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover animate-ken-burns"
         />
       </div>
 
