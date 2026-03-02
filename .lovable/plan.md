@@ -1,37 +1,66 @@
 
+# Add Background Images to 6 Page Hero Sections
 
-# Hero Section Redesign -- Nurtura-Inspired Theme
+## Overview
+Add uploaded background images to the hero sections of 6 pages, following the same pattern already established on the About and Products pages -- background image displayed in original colors with no overlay, dark navy text with drop shadows.
 
-Apply the muted mauve/dusty rose color palette, serif typography, and rounded buttons **only to the hero section** of the homepage so you can preview the look before rolling it out site-wide.
+## Image Assignments
 
-## Changes
+| Page | Image File | Asset Name |
+|------|-----------|------------|
+| Oral Hygiene | tooth-brush-towel-copy-space.jpg | oral-hygiene-hero-bg.jpg |
+| Manufacturing | image-12.png (baby items flat lay) | manufacturing-hero-bg.jpg |
+| Certifications | Gemini certification badge image | certifications-hero-bg.png |
+| Export | Gemini cargo ship image | export-hero-bg.png |
+| Parenting Guide | Family with baby image | parenting-guide-hero-bg.png |
+| Contact | Baby care accessories flat lay | contact-hero-bg.jpg |
 
-### 1. Add Serif Font (Google Fonts)
-**File: `index.html`**
-- Add a `<link>` tag for **Playfair Display** (serif) from Google Fonts in the `<head>`.
+## Changes Per Page (same pattern for all 6)
 
-### 2. Register Serif Font in Tailwind
-**File: `tailwind.config.ts`**
-- Add `fontFamily: { serif: ['"Playfair Display"', 'serif'] }` inside `theme.extend`.
+For each page:
 
-### 3. Restyle the Hero Section Only
-**File: `src/pages/Index.tsx`** (lines 73-112 only)
-- Change hero background from `bg-primary` to an inline style or a new utility using the Nurtura mauve tone (`hsl(326, 24%, 44%)`).
-- Apply `font-serif` to the H1 heading for the editorial serif look.
-- Make the two CTA buttons pill-shaped by adding `rounded-full` class overrides.
-- Adjust the gradient overlay to use the mauve tone instead of the current navy primary.
-- Keep the Badge, paragraph text, and all content exactly the same.
-
-No changes to:
-- Global CSS variables (keeps existing theme for the rest of the site)
-- Other pages
-- Header, footer, or navigation
-- Any text or content
+1. **Copy the uploaded image** to `src/assets/` with the appropriate name
+2. **Import the image** at the top of the component file
+3. **Replace the hero section** from a simple `bg-primary` colored box to:
+   - A relative container with min-height (`min-h-[420px] md:min-h-[500px]`)
+   - An absolute-positioned background `<img>` with `object-cover`
+   - No overlay div (original image colors preserved)
+   - Text updated from white (`text-primary-foreground`) to dark navy (`text-primary`) with `drop-shadow-md` for readability
 
 ## Files Modified
-| File | Change |
-|------|--------|
-| `index.html` | Add Google Font link for Playfair Display |
-| `tailwind.config.ts` | Add `fontFamily.serif` |
-| `src/pages/Index.tsx` | Hero section only: mauve background, serif H1, rounded-full buttons |
+- `src/pages/OralHygiene.tsx`
+- `src/pages/Manufacturing.tsx`
+- `src/pages/Certifications.tsx`
+- `src/pages/Export.tsx`
+- `src/pages/ParentingGuide.tsx`
+- `src/pages/Contact.tsx`
 
+## New Assets Created
+- `src/assets/oral-hygiene-hero-bg.jpg`
+- `src/assets/manufacturing-hero-bg.jpg`
+- `src/assets/certifications-hero-bg.png`
+- `src/assets/export-hero-bg.png`
+- `src/assets/parenting-guide-hero-bg.png`
+- `src/assets/contact-hero-bg.jpg`
+
+## Technical Details
+
+The hero section template for each page will follow this structure:
+
+```text
+<section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
+  <div className="absolute inset-0">
+    <img src={heroBgImage} alt="" className="h-full w-full object-cover" />
+  </div>
+  <div className="container relative max-w-3xl text-center py-20 md:py-28">
+    <h1 className="text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
+      Page Title
+    </h1>
+    <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">
+      Page description text
+    </p>
+  </div>
+</section>
+```
+
+For the Export page (dark ocean background), text will use `text-white` instead of `text-primary` for contrast. All other pages have light-toned backgrounds suitable for dark text.
