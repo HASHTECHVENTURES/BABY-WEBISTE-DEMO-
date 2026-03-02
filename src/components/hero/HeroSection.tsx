@@ -54,25 +54,25 @@ const HeroSection = () => {
             }}
           >
             <span className="font-body text-xs font-medium tracking-wide">
-              Trusted Infant Care Manufacturer Since 1966
+              Since 1966
             </span>
           </div>
 
           <h1 className="mb-6 max-w-xl">
             <span className="hero-stagger-1 block font-display text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-              Borivli Rubber Works –
+              Crafting <span style={{ color: "#c9a84c" }}>Safe</span>
             </span>
             <span className="hero-stagger-2 block font-display text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-              Trusted Infant Care
+              Infant Care
             </span>
             <span className="hero-stagger-3 block font-display text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-              Manufacturer Since <span style={{ color: "#c9a84c" }}>1966</span>
+              Products
             </span>
           </h1>
 
           <p className="hero-stagger-4 mb-8 max-w-md font-body text-base leading-[1.75] text-white/80 md:text-lg">
-            Manufacturers of high-quality infant feeding bottles, nipples, and baby oral hygiene products designed with
-            safety, precision, and care.
+            High-quality infant feeding bottles, nipples, and baby oral hygiene products — designed with safety,
+            precision, and care.
           </p>
 
           <div className="hero-stagger-4 flex flex-wrap gap-4">
