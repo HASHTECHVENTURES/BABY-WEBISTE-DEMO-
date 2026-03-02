@@ -43,23 +43,24 @@ const Header = () => {
             : "bg-white shadow-[0_1px_20px_rgba(0,0,0,0.06)] border-t-[3px] border-t-transparent"
       )}
     >
-      <div className={cn("container flex items-center justify-between transition-all duration-500", scrolled ? "h-[70px]" : "h-[85px]")}>
+      <div className={cn("container flex items-center justify-between gap-2 transition-all duration-500 min-h-0", scrolled ? "h-[70px]" : "h-[72px] sm:h-[80px] md:h-[85px]")}>
         {/* Logo */}
-        <Link to={isBrandPage ? "/brand" : "/"} className={cn("flex items-center gap-2 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
+        <Link to={isBrandPage ? "/brand" : "/"} className={cn("flex items-center gap-2 transition-transform duration-500 origin-left min-w-0 shrink-0", scrolled && "scale-90")}>
           {isBrandPage ? (
             <img
               src={mapaLogoTransparent}
               alt="MA & PA Logo"
-              className={cn("object-contain transition-all duration-500", scrolled ? "h-14" : "h-16")}
+              className={cn("object-contain transition-all duration-500", scrolled ? "h-10 sm:h-12 md:h-14" : "h-12 sm:h-14 md:h-16")}
               style={{ filter: "brightness(0) saturate(100%)", opacity: 0.95 }}
+              decoding="async"
             />
           ) : (
-            <div className="flex flex-col leading-tight">
-              <span className="font-display text-xl font-bold tracking-tight" style={{ color: '#1a1f36' }}>
+            <div className="flex flex-col leading-tight min-w-0">
+              <span className="font-display text-base sm:text-lg md:text-xl font-bold tracking-tight truncate" style={{ color: '#1a1f36' }}>
                 Borivli Rubber Works
               </span>
               <span
-                className="text-[9px] font-medium uppercase"
+                className="text-[8px] sm:text-[9px] font-medium uppercase"
                 style={{ letterSpacing: '0.2em', color: '#c9a84c' }}
               >
                 Since 1966
@@ -104,20 +105,20 @@ const Header = () => {
       <div
         className={cn(
           "overflow-hidden transition-all duration-400 ease-in-out lg:hidden",
-          open ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-[min(85vh,600px)] opacity-100" : "max-h-0 opacity-0"
         )}
       >
-        <nav className="container flex flex-col gap-1 pb-6">
+        <nav className="container flex flex-col gap-0.5 pb-6 pt-1 overflow-y-auto max-h-[min(85vh,600px)]">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               onClick={() => setOpen(false)}
               className={cn(
-                "nav-link-underline relative rounded-md px-3 py-2.5 font-body text-sm font-medium transition-colors",
+                "nav-link-underline relative rounded-md px-3 py-3.5 min-h-[44px] flex items-center font-body text-sm font-medium transition-colors touch-manipulation",
                 pathname === link.to
                   ? "nav-link-active text-[#1a1f36]"
-                  : "text-[#1a1f36]/60 hover:text-[#1a1f36]"
+                  : "text-[#1a1f36]/60 hover:text-[#1a1f36] active:bg-black/5"
               )}
               style={{ letterSpacing: '0.04em' }}
             >

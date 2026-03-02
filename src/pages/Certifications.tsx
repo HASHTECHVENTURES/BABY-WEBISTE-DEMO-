@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import { Award, ShieldCheck } from "lucide-react";
 import certificationsHeroBg from "@/assets/certifications-hero-bg.png";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const certifications = [
   {
@@ -21,7 +23,7 @@ const Certifications = () => {
       {/* HERO — text on right */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center justify-end">
         <div className="absolute inset-0 overflow-hidden">
-          <img src={certificationsHeroBg} alt="" className="page-hero-img" />
+          <img src={certificationsHeroBg} alt="" className="page-hero-img" fetchPriority="high" decoding="async" />
         </div>
         <div className="relative z-10 w-full max-w-md px-6 py-20 text-right md:px-10 md:py-28 lg:pr-[80px] lg:pl-0">
           <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
@@ -69,6 +71,31 @@ const Certifications = () => {
             Each certification reflects adherence to defined safety and quality
             protocols, supporting both domestic and international market requirements.
           </p>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="py-20 md:py-28 text-white" style={{ backgroundColor: "#1e3a5f" }}>
+        <div className="container mx-auto max-w-2xl space-y-6 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+            Certified Quality You Can Trust
+          </h2>
+          <p className="text-white/80">
+            Explore our certified product range or reach out for partnership inquiries.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <Button size="lg" variant="secondary" asChild>
+              <Link to="/products">View Products</Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-white/40 bg-transparent text-white hover:bg-white/10"
+              asChild
+            >
+              <Link to="/contact">Contact Us</Link>
+            </Button>
+          </div>
         </div>
       </section>
     </>

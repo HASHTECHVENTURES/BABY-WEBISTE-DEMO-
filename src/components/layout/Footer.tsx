@@ -2,15 +2,19 @@ import { Link, useLocation } from "react-router-dom";
 
 const quickLinks = [
   { label: "About BRW", to: "/about" },
+  { label: "Our Brand – MA & PA", to: "/brand" },
   { label: "Products", to: "/products" },
+  { label: "Oral Hygiene", to: "/oral-hygiene" },
   { label: "Manufacturing", to: "/manufacturing" },
   { label: "Certifications", to: "/certifications" },
   { label: "Export", to: "/export" },
+  { label: "Parenting Guide", to: "/parenting-guide" },
   { label: "Contact", to: "/contact" },
 ];
 
 const PLUM = "#2d1b1e";
 const GOLD = "#c9a84c";
+const FOOTER_BG = "#1e293b"; /* dark slate – distinct from navy */
 
 const Footer = () => {
   const { pathname } = useLocation();
@@ -20,29 +24,29 @@ const Footer = () => {
     <footer
       style={
         isBrand
-          ? { background: PLUM, borderTop: `3px solid ${GOLD}` }
-          : undefined
+          ? { background: PLUM }
+          : { background: FOOTER_BG }
       }
-      className={isBrand ? "" : "bg-primary text-primary-foreground"}
+      className={isBrand ? "" : "text-primary-foreground"}
     >
-      <div className="container py-12">
-        <div className="grid gap-8 md:grid-cols-3">
+      <div className="container py-8 sm:py-10 md:py-12">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-3">
           {/* Brand */}
           <div>
             <h3
-              className="text-lg font-bold"
+              className="text-base sm:text-lg font-bold"
               style={isBrand ? { fontFamily: "'Playfair Display', serif", color: "#fff" } : undefined}
             >
               Borivli Rubber Works
             </h3>
             <p
-              className="mt-1 text-sm"
+              className="mt-1 text-xs sm:text-sm"
               style={isBrand ? { color: GOLD, fontFamily: "'Nunito Sans', sans-serif" } : { opacity: 0.8 }}
             >
               Established 1966
             </p>
             <p
-              className="mt-4 text-sm leading-relaxed"
+              className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed max-w-sm"
               style={isBrand ? { color: "rgba(255,255,255,0.6)", fontFamily: "'Nunito Sans', sans-serif" } : { opacity: 0.7 }}
             >
               Manufacturers of high-quality infant feeding and baby care products.
@@ -107,14 +111,14 @@ const Footer = () => {
             >
               <p>Borivli Rubber Works</p>
               <p>Mumbai, India</p>
-              <p>info@brw.com</p>
+              <p>info@brw.co.in</p>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div
-          className="mt-10 pt-6 text-center text-xs"
+          className="mt-8 sm:mt-10 pt-4 sm:pt-6 text-center text-[11px] sm:text-xs"
           style={
             isBrand
               ? {

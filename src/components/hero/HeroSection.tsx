@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
 import heroImg1 from "@/assets/hero-mother-baby.jpg";
 import heroImg2 from "@/assets/hero-mother-baby-2.png";
 import heroImg3 from "@/assets/hero-mother-baby-3.png";
@@ -10,6 +9,16 @@ const heroImages = [heroImg1, heroImg2, heroImg3];
 const HeroSection = () => {
   const bgRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Preload first hero image as soon as component mounts so it loads faster
+  useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = heroImg1;
+    document.head.appendChild(link);
+    return () => { if (link.parentNode) link.parentNode.removeChild(link); };
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -32,15 +41,17 @@ const HeroSection = () => {
     <section className="relative min-h-screen overflow-hidden flex items-end">
       {/* ── Parallax Background with Slideshow ── */}
       <div ref={bgRef} className="absolute inset-0 will-change-transform" style={{ top: '-10%', bottom: '-10%' }}>
-        {heroImages.map((src, i) =>
-        <img
-          key={i}
-          src={src}
-          alt="Mother and baby"
-          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out"
-          style={{ opacity: i === currentIndex ? 1 : 0 }} />
-
-        )}
+        {heroImages.map((src, i) => (
+          <img
+            key={i}
+            src={src}
+            alt="Mother and baby"
+            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out"
+            style={{ opacity: i === currentIndex ? 1 : 0 }}
+            fetchPriority={i === 0 ? "high" : undefined}
+            decoding="async"
+          />
+        ))}
       </div>
 
       {/* ── Overlay Layer 1: Navy gradient ── */}
@@ -80,7 +91,7 @@ const HeroSection = () => {
 
       {/* ── Content (bottom left) ── */}
       <div
-        className="relative z-10 flex w-full max-w-2xl flex-col items-start gap-5 pl-6 pb-12 pt-[120px] md:pl-12 md:pb-16 lg:pl-[80px] lg:pb-[80px]">
+        className="relative z-10 flex w-full max-w-2xl flex-col items-start gap-4 sm:gap-5 px-4 pl-5 pb-10 pt-[100px] sm:pl-6 sm:pb-12 sm:pt-[120px] md:pl-12 md:pb-16 lg:pl-[80px] lg:pb-[80px]">
 
         {/* Badge */}
         
@@ -91,42 +102,32 @@ const HeroSection = () => {
 
 
         {/* Headline */}
-        <h1 className="hero-stagger-1 w-full text-left font-display text-3xl font-bold leading-[1.2] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+        <h1 className="hero-stagger-1 w-full text-left font-display text-2xl font-bold leading-[1.2] tracking-tight text-white xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
           Every Sip. Every Smile.{" "}
           <span style={{ color: '#c9a84c' }}>Every First.</span>
         </h1>
 
         {/* Subtext */}
-        <p className="hero-stagger-4 max-w-xl font-body text-base leading-[1.6] text-white/90 md:text-lg">High-quality infant feeding bottles, nipples, and baby oral hygiene products — crafted with safety, precision, and care 
-
+        <p className="hero-stagger-4 max-w-xl font-body text-sm leading-[1.6] text-white/90 sm:text-base md:text-lg">High-quality infant feeding bottles, nipples, and baby oral hygiene products — crafted with safety, precision, and care.
         </p>
 
         {/* Buttons */}
-        <div className="hero-stagger-4 flex flex-wrap gap-4 pt-2">
+        <div className="hero-stagger-4 flex flex-wrap gap-3 sm:gap-4 pt-2">
           <Link
             to="/products"
-            className="hero-btn-primary group relative overflow-hidden rounded px-9 py-4 font-body text-sm font-medium text-white transition-all duration-300"
+            className="hero-btn-primary group relative overflow-hidden rounded px-6 py-3.5 sm:px-9 sm:py-4 font-body text-sm font-medium text-white transition-all duration-300 min-h-[44px] inline-flex items-center justify-center touch-manipulation"
             style={{ backgroundColor: '#1a1f36', letterSpacing: '0.04em' }}>
-
             <span className="relative z-10">Explore Products</span>
           </Link>
           <Link
             to="/contact"
-            className="hero-btn-outline relative overflow-hidden rounded px-9 py-4 font-body text-sm font-medium text-white transition-all duration-300"
+            className="hero-btn-outline relative overflow-hidden rounded px-6 py-3.5 sm:px-9 sm:py-4 font-body text-sm font-medium text-white transition-all duration-300 min-h-[44px] inline-flex items-center justify-center touch-manipulation"
             style={{ border: '1.5px solid rgba(255,255,255,0.6)', letterSpacing: '0.04em' }}>
-
             <span className="relative z-10">Partner With Us</span>
           </Link>
         </div>
       </div>
 
-      {/* ── Scroll Indicator ── */}
-      <div className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-1 hero-stagger-4">
-        <span className="font-body text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
-          Scroll
-        </span>
-        <ChevronDown className="h-4 w-4 text-white/60 animate-scroll-bounce" />
-      </div>
     </section>);
 
 };

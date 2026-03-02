@@ -50,7 +50,7 @@ const ParentingGuide = () => {
       {/* HERO — text on left */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
         <div className="absolute inset-0 overflow-hidden">
-          <img src={parentingGuideHeroBg} alt="" className="page-hero-img" />
+          <img src={parentingGuideHeroBg} alt="" className="page-hero-img" fetchPriority="high" decoding="async" />
         </div>
         <div className="relative z-10 w-full max-w-md px-6 py-20 text-left md:px-10 md:py-28 lg:pl-[80px] lg:pr-0">
           <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
@@ -95,12 +95,37 @@ const ParentingGuide = () => {
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {article.description}
                   </p>
-                  <Button variant="outline" size="sm" className="mt-2">
+                  <Button variant="outline" size="sm" className="mt-2" disabled>
                     Coming Soon
                   </Button>
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="py-20 md:py-28 text-white" style={{ backgroundColor: "#1e3a5f" }}>
+        <div className="container mx-auto max-w-2xl space-y-6 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+            Explore Our Products
+          </h2>
+          <p className="text-white/80">
+            Discover our range of infant feeding and baby care products, or get in touch for distribution.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <Button size="lg" variant="secondary" asChild>
+              <Link to="/products">Explore Products</Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-white/40 bg-transparent text-white hover:bg-white/10"
+              asChild
+            >
+              <Link to="/contact">Contact Us</Link>
+            </Button>
           </div>
         </div>
       </section>

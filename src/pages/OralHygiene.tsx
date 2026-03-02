@@ -18,7 +18,7 @@ const OralHygiene = () => {
       {/* HERO — content on left side */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
         <div className="absolute inset-0 overflow-hidden">
-          <img src={oralHygieneHeroBg} alt="" className="page-hero-img" />
+          <img src={oralHygieneHeroBg} alt="" className="page-hero-img" fetchPriority="high" decoding="async" />
         </div>
         <div className="relative z-10 w-full max-w-md px-6 py-20 text-left md:px-10 md:py-28 lg:pl-[80px] lg:pr-0">
           <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
@@ -66,7 +66,7 @@ const OralHygiene = () => {
           <Card className="border bg-card shadow-sm">
             <CardContent className="p-6">
               <div className="flex h-64 items-center justify-center rounded-md bg-secondary overflow-hidden">
-                <img src={bottleBrush} alt="Baby Oral Brush" className="h-full w-full object-cover" loading="lazy" />
+                <img src={bottleBrush} alt="Baby Oral Brush" className="h-full w-full object-cover" loading="lazy" decoding="async" />
               </div>
               <div className="mt-4 space-y-1 text-sm text-muted-foreground">
                 <p><span className="font-medium text-foreground">Material:</span> Food-grade silicone bristles with PP handle</p>
@@ -99,10 +99,10 @@ const OralHygiene = () => {
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-primary py-20 md:py-28">
+      {/* FINAL CTA — distinct from footer */}
+      <section className="py-20 md:py-28 text-white" style={{ backgroundColor: "#1e3a5f" }}>
         <div className="container mx-auto max-w-2xl space-y-6 text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-primary-foreground md:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
             Learn More About Our Oral Hygiene Products
           </h2>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
@@ -112,7 +112,7 @@ const OralHygiene = () => {
             <Button
               size="lg"
               variant="outline"
-              className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+              className="border-white/40 bg-transparent text-white hover:bg-white/10"
               asChild
             >
               <Link to="/contact">Contact for Distribution</Link>

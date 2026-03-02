@@ -199,10 +199,8 @@ const Brand = () => {
             >
               {/* blush circle */}
               <div
-                className="absolute top-1/2 left-1/2 -z-10 rounded-full"
+                className="absolute top-1/2 left-1/2 -z-10 rounded-full w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[400px] md:h-[400px]"
                 style={{
-                  width: 400,
-                  height: 400,
                   transform: "translate(-50%, -50%)",
                   background: `rgba(232,196,184,0.4)`,
                 }}
@@ -210,8 +208,9 @@ const Brand = () => {
               <img
                 src={heroImg}
                 alt="Mother feeding baby with MA & PA products"
-                className="relative z-10 w-full max-w-md object-cover shadow-xl"
-                style={{ borderRadius: 32, maxHeight: 560 }}
+                className="relative z-10 w-full max-w-md object-cover shadow-xl rounded-2xl md:rounded-[32px] max-h-[360px] sm:max-h-[440px] md:max-h-[560px]"
+                fetchPriority="high"
+                decoding="async"
               />
               {/* floating card */}
               <div
@@ -228,27 +227,27 @@ const Brand = () => {
         </section>
 
         {/* ─── SECTION 2 — Care You Can Trust (Editorial Strip) ─── */}
-        <section className="overflow-hidden" style={{ background: PLUM, padding: "100px 0" }}>
-          <div className="container grid gap-10 md:grid-cols-[35fr_30fr_35fr]">
+        <section className="overflow-hidden py-16 md:py-20 lg:py-24 xl:py-[100px]" style={{ background: PLUM }}>
+          <div className="container grid gap-8 md:gap-10 md:grid-cols-[35fr_30fr_35fr]">
             <div
               data-reveal
               className="transition-all duration-700"
               style={{ opacity: 0, transform: "translateY(40px)" }}
             >
-              <span style={{ fontFamily: FONT_HEADING, fontSize: 120, lineHeight: 0.8, color: GOLD, display: "block" }}>
+              <span className="block leading-none" style={{ fontFamily: FONT_HEADING, fontSize: "clamp(3rem, 12vw, 120px)", color: GOLD }}>
                 &ldquo;
               </span>
-              <h2 style={{ fontFamily: FONT_HEADING, fontSize: 48, lineHeight: 1.15, color: "#fff", marginTop: -16 }}>
+              <h2 className="mt-[-0.5rem] md:mt-[-1rem]" style={{ fontFamily: FONT_HEADING, fontSize: "clamp(1.75rem, 5vw, 48px)", lineHeight: 1.15, color: "#fff" }}>
                 Care You Can Trust
               </h2>
             </div>
 
             <div
               data-reveal
-              className="transition-all duration-700 delay-150"
+              className="transition-all duration-700 delay-150 min-w-0"
               style={{ opacity: 0, transform: "translateY(40px)" }}
             >
-              <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.9, color: "rgba(255,255,255,0.75)" }}>
+              <p className="text-sm sm:text-base" style={{ fontFamily: FONT_BODY, lineHeight: 1.9, color: "rgba(255,255,255,0.75)" }}>
                 MA &amp; PA was created to support parents during the most
                 important stages of early childhood. We understand that infant care
                 requires products that are not only functional but also safe,
@@ -258,17 +257,17 @@ const Brand = () => {
 
             <div
               data-reveal
-              className="transition-all duration-700 delay-300"
+              className="transition-all duration-700 delay-300 min-w-0"
               style={{ opacity: 0, transform: "translateY(40px)" }}
             >
-              <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.9, color: "rgba(255,255,255,0.75)" }}>
+              <p className="text-sm sm:text-base" style={{ fontFamily: FONT_BODY, lineHeight: 1.9, color: "rgba(255,255,255,0.75)" }}>
                 Our brand philosophy is simple — deliver thoughtfully designed baby
                 care solutions that parents can trust every day. From feeding time
                 to early oral care, MA &amp; PA products are developed with both
                 comfort and durability in mind.
               </p>
               <div className="mt-6" style={{ height: 2, width: 60, background: GOLD }} />
-              <p className="mt-4" style={{ fontFamily: FONT_HEADING, fontSize: 20, fontStyle: "italic", color: GOLD }}>
+              <p className="mt-4 text-base sm:text-lg md:text-xl" style={{ fontFamily: FONT_HEADING, fontStyle: "italic", color: GOLD }}>
                 Every product is a promise.
               </p>
             </div>
@@ -349,6 +348,8 @@ const Brand = () => {
                   alt="Modern manufacturing facility"
                   className="w-full object-cover shadow-lg"
                   style={{ maxHeight: 420, willChange: "transform" }}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

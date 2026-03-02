@@ -33,7 +33,7 @@ const Contact = () => {
       {/* HERO — text middle center */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center justify-center">
         <div className="absolute inset-0 overflow-hidden">
-          <img src={contactHeroBg} alt="" className="page-hero-img" />
+          <img src={contactHeroBg} alt="" className="page-hero-img" fetchPriority="high" decoding="async" />
         </div>
         <div className="container relative z-10 max-w-3xl text-center py-20 md:py-28">
           <h1 className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
@@ -47,13 +47,13 @@ const Contact = () => {
 
       {/* FORMS */}
       <section className="py-20 md:py-28">
-        <div className="container grid gap-12 lg:grid-cols-3">
+        <div className="container grid gap-8 sm:gap-12 lg:grid-cols-3">
           {/* Form Column */}
-          <div className="lg:col-span-2">
-            <Tabs defaultValue="general" className="w-full">
-              <TabsList className="mb-8 grid w-full grid-cols-2">
-                <TabsTrigger value="general">General Inquiry</TabsTrigger>
-                <TabsTrigger value="distributor">Distributor Inquiry</TabsTrigger>
+          <div className="min-w-0 lg:col-span-2">
+            <Tabs defaultValue="general" className="w-full min-w-0">
+              <TabsList className="mb-6 sm:mb-8 grid w-full grid-cols-2 min-w-0">
+                <TabsTrigger value="general" className="text-xs sm:text-sm px-2 sm:px-4 py-2 min-h-[44px] touch-manipulation">General Inquiry</TabsTrigger>
+                <TabsTrigger value="distributor" className="text-xs sm:text-sm px-2 sm:px-4 py-2 min-h-[44px] touch-manipulation">Distributor Inquiry</TabsTrigger>
               </TabsList>
 
               {/* GENERAL INQUIRY */}

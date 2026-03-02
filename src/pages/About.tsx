@@ -72,7 +72,7 @@ const About = () => {
       {/* HERO */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
         <div className="absolute inset-0 overflow-hidden">
-          <img src={aboutHeroBg} alt="" className="page-hero-img" />
+          <img src={aboutHeroBg} alt="" className="page-hero-img" fetchPriority="high" decoding="async" />
         </div>
         <div className="container relative flex justify-end">
           <div className="max-w-xl text-right py-20 md:py-28">
@@ -106,6 +106,8 @@ const About = () => {
               src={facilityImg}
               alt="BRW manufacturing facility overview"
               className="h-64 w-full object-cover md:h-96"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -151,6 +153,8 @@ const About = () => {
               src={machineryImg}
               alt="Close-up of precision molding machinery at BRW"
               className="h-64 w-full object-cover md:h-80"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -236,6 +240,8 @@ const About = () => {
               src={mapImg}
               alt="World map highlighting BRW export markets"
               className="h-full w-full object-contain"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

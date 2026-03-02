@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 
 export interface Product {
   name: string;
@@ -13,8 +11,8 @@ export interface Product {
 const ProductCard = ({ product }: { product: Product }) => (
   <Card className="border bg-card shadow-sm transition-shadow hover:shadow-md">
     <CardContent className="space-y-4 p-6">
-      <div className="flex h-40 items-center justify-center rounded-md bg-secondary overflow-hidden">
-        <img src={product.image} alt={product.name} className="h-full w-full object-cover" loading="lazy" />
+      <div className="relative w-full overflow-hidden rounded-md bg-secondary" style={{ aspectRatio: "3/4" }}>
+        <img src={product.image} alt={product.name} className="h-full w-full object-contain object-center" loading="lazy" decoding="async" />
       </div>
       <h3 className="text-base font-semibold text-foreground">{product.name}</h3>
       <ul className="space-y-1">
@@ -29,9 +27,6 @@ const ProductCard = ({ product }: { product: Product }) => (
         <p><span className="font-medium text-foreground">Material:</span> {product.material}</p>
         <p><span className="font-medium text-foreground">Age:</span> {product.age}</p>
       </div>
-      <Button variant="outline" size="sm" className="w-full" asChild>
-        <Link to="/contact">View Details</Link>
-      </Button>
     </CardContent>
   </Card>
 );

@@ -1,43 +1,24 @@
 import { Link } from "react-router-dom";
-import { Baby, Factory, ShieldCheck, Globe, Award, Droplets, SmilePlus } from "lucide-react";
+import { Baby, Factory, ShieldCheck, Globe, Award, Droplets, SmilePlus, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import HeroSection from "@/components/hero/HeroSection";
+import { feedingBottles, nipples } from "@/data/products";
 
 import factoryImg from "@/assets/factory-manufacturing.jpg";
 import brandImg from "@/assets/brand-mapa.jpg";
 import mapImg from "@/assets/global-map.jpg";
 import ctaBgImg from "@/assets/cta-handshake.jpg";
-import categoryBottlesImg from "@/assets/category-feeding-bottles.png";
-import categoryNipplesImg from "@/assets/category-nipples.png";
-import categoryOralImg from "@/assets/category-oral-hygiene.png";
 
 /* ------------------------------------------------------------------ */
 /*  DATA                                                               */
 /* ------------------------------------------------------------------ */
 
-const categories = [
-  {
-    icon: Baby,
-    title: "Feeding Bottles",
-    image: categoryBottlesImg,
-    description:
-      "Safe, BPA-free feeding bottles designed for comfort, durability, and anti-colic performance.",
-  },
-  {
-    icon: Droplets,
-    title: "Nipples",
-    image: categoryNipplesImg,
-    description:
-      "High-quality silicone and rubber nipples crafted for natural flow and safety.",
-  },
-  {
-    icon: SmilePlus,
-    title: "Oral Hygiene",
-    image: categoryOralImg,
-    description:
-      "Gentle baby oral brushes designed to support early dental care and healthy smiles.",
-  },
+// Featured products for homepage: 3 products, then link to full Products page
+const featuredProducts = [
+  feedingBottles[0], // Standard Feeding Bottle – 125 ml
+  feedingBottles[1], // Wide Neck Feeding Bottle – 250 ml
+  nipples[0],        // Standard Silicone Nipple
 ];
 
 const strengths = [
@@ -105,12 +86,14 @@ const Index = () => {
               src={factoryImg}
               alt="BRW manufacturing facility with modern production equipment"
               className="h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
       </section>
 
-      {/* ── SECTION 2 – PRODUCT CATEGORIES ──────────────────────── */}
+      {/* ── SECTION 2 – FEATURED PRODUCTS ────────────────────────── */}
       <section className="bg-secondary py-20 md:py-28">
         <div className="container space-y-12 text-center">
           <div className="mx-auto max-w-2xl space-y-4">
@@ -118,37 +101,45 @@ const Index = () => {
               Our Product Categories
             </h2>
             <p className="text-muted-foreground">
-              We manufacture a comprehensive range of infant feeding and baby
-              care products under our trusted brand portfolio.
+              A few of our infant feeding and baby care products. Explore the
+              full range on our Products page.
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((cat) => (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredProducts.map((product) => (
               <Card
-                key={cat.title}
+                key={product.name}
                 className="border-none bg-card shadow-md transition-shadow hover:shadow-lg"
               >
-                <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
-                  <div className="h-40 w-full overflow-hidden rounded-lg">
+                <CardContent className="flex flex-col gap-4 p-6">
+                  <div
+                    className="relative w-full overflow-hidden rounded-md bg-background"
+                    style={{ aspectRatio: "3/4" }}
+                  >
                     <img
-                      src={cat.image}
-                      alt={cat.title}
-                      className="h-full w-full object-cover"
+                      src={product.image}
+                      alt={product.name}
+                      className="h-full w-full object-contain object-center"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent">
-                    <cat.icon className="h-7 w-7 text-primary" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    {cat.title}
+                  <h3 className="text-base font-semibold text-foreground line-clamp-2">
+                    {product.name}
                   </h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {cat.description}
-                  </p>
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          <div className="pt-4">
+            <Button asChild size="lg" className="gap-2">
+              <Link to="/products">
+                View all products
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -161,6 +152,8 @@ const Index = () => {
               src={brandImg}
               alt="MA & PA baby care product range display"
               className="h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -236,6 +229,11 @@ const Index = () => {
               </div>
             ))}
           </div>
+          <div className="pt-6">
+            <Button asChild variant="outline">
+              <Link to="/certifications">Learn more about our certifications</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -255,6 +253,9 @@ const Index = () => {
               We partner with distributors worldwide to deliver reliable,
               high-quality baby care solutions.
             </p>
+            <Button asChild variant="outline" className="mt-4">
+              <Link to="/export">Explore export opportunities</Link>
+            </Button>
           </div>
 
           <div className="overflow-hidden rounded-lg">
@@ -262,6 +263,8 @@ const Index = () => {
               src={mapImg}
               alt="World map highlighting BRW export markets"
               className="h-full w-full object-contain"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -270,25 +273,25 @@ const Index = () => {
       {/* ── FINAL CTA ───────────────────────────────────────────── */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={ctaBgImg} alt="" className="h-full w-full object-cover" />
+          <img src={ctaBgImg} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
           <div className="absolute inset-0" style={{ background: 'rgba(26, 31, 54, 0.88)' }} />
         </div>
-        <div className="container relative mx-auto max-w-2xl space-y-6 text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-primary-foreground md:text-3xl">
+        <div className="container relative mx-auto max-w-2xl space-y-4 sm:space-y-6 text-center px-4">
+          <h2 className="text-xl font-bold tracking-tight text-primary-foreground sm:text-2xl md:text-3xl">
             Partner With a Trusted Manufacturer
           </h2>
-          <p className="text-primary-foreground/80">
+          <p className="text-sm sm:text-base text-primary-foreground/80">
             Whether you are a distributor, retailer, or international partner,
             Borivli Rubber Works is ready to collaborate with you.
           </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Button size="lg" variant="secondary" asChild>
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2">
+            <Button size="lg" variant="secondary" asChild className="w-full xs:w-auto min-h-[44px] touch-manipulation">
               <Link to="/export">Become a Distributor</Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-white/40 text-white hover:bg-white/10"
+              className="border-white/40 bg-transparent text-white hover:bg-white/10 w-full xs:w-auto min-h-[44px] touch-manipulation"
               asChild
             >
               <Link to="/contact">Contact Us</Link>

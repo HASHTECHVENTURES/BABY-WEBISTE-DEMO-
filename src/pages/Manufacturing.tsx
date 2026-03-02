@@ -1,5 +1,7 @@
-import { Droplets, Layers, Cog, ShieldCheck, ClipboardCheck, Factory } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Droplets, Layers, Cog, ClipboardCheck, Factory } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 import manufacturingHeroBg from "@/assets/manufacturing-hero-bg.jpg";
 import facilityImg from "@/assets/about-facility-wide.jpg";
@@ -32,7 +34,7 @@ const Manufacturing = () => {
       {/* HERO */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
         <div className="absolute inset-0 overflow-hidden">
-          <img src={manufacturingHeroBg} alt="" className="page-hero-img" />
+          <img src={manufacturingHeroBg} alt="" className="page-hero-img" fetchPriority="high" decoding="async" />
         </div>
         <div className="container relative max-w-3xl text-center py-20 md:py-28">
           <h1 className="text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
@@ -66,6 +68,8 @@ const Manufacturing = () => {
               src={facilityImg}
               alt="BRW manufacturing facility overview"
               className="h-64 w-full object-cover md:h-96"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -102,6 +106,8 @@ const Manufacturing = () => {
               src={machineryImg}
               alt="Close-up of precision molding machinery"
               className="h-64 w-full object-cover md:h-80"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -128,6 +134,31 @@ const Manufacturing = () => {
               Our commitment to quality ensures consistent performance across domestic
               and international markets.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="py-20 md:py-28 text-white" style={{ backgroundColor: "#1e3a5f" }}>
+        <div className="container mx-auto max-w-2xl space-y-6 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+            Precision Manufacturing for Your Needs
+          </h2>
+          <p className="text-white/80">
+            Explore our product range or get in touch for partnership and supply inquiries.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <Button size="lg" variant="secondary" asChild>
+              <Link to="/products">View Our Products</Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-white/40 bg-transparent text-white hover:bg-white/10"
+              asChild
+            >
+              <Link to="/contact">Contact Us</Link>
+            </Button>
           </div>
         </div>
       </section>

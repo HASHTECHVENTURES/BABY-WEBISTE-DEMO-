@@ -105,13 +105,11 @@ const BentoProductRange = () => {
           {/* ── CELL 1 — Feeding Bottles (col 1-7, row 1-2) ── */}
           <div
             data-bento
-            className="group cursor-pointer overflow-hidden relative"
+            className="group cursor-pointer overflow-hidden relative p-6 sm:p-8 md:p-10 lg:p-14 rounded-2xl md:rounded-[28px]"
             style={{
               gridColumn: "1 / 8",
               gridRow: "1 / 3",
               background: BLUSH,
-              borderRadius: 28,
-              padding: 56,
               opacity: 0,
               transform: "scale(0.96)",
               transition: `all 0.7s ${APPLE_EASE}`,
@@ -126,10 +124,10 @@ const BentoProductRange = () => {
               e.currentTarget.style.boxShadow = "none";
             }}
           >
-            <div className="relative z-10 max-w-[55%]">
-              <Baby className="mb-5 h-12 w-12" style={{ color: GOLD }} />
-              <h3 style={{ fontFamily: FONT_HEADING, fontSize: 38, color: PLUM }}>Feeding Bottles</h3>
-              <p className="mt-3" style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.8, color: TEXT }}>
+            <div className="relative z-10 max-w-full sm:max-w-[55%]">
+              <Baby className="mb-4 sm:mb-5 h-10 w-10 sm:h-12 sm:w-12" style={{ color: GOLD }} />
+              <h3 className="text-2xl sm:text-3xl md:text-[38px]" style={{ fontFamily: FONT_HEADING, color: PLUM }}>Feeding Bottles</h3>
+              <p className="mt-2 sm:mt-3 text-sm sm:text-base" style={{ fontFamily: FONT_BODY, lineHeight: 1.8, color: TEXT }}>
                 Engineered for safe and comfortable feeding, our bottles are designed to support natural flow while ensuring durability and ease of use.
               </p>
               <div className="mt-6 flex items-center gap-3">
@@ -142,11 +140,12 @@ const BentoProductRange = () => {
               </div>
             </div>
             {/* Right image */}
-            <div className="absolute right-0 top-0 bottom-0 w-[40%] overflow-hidden" style={{ borderRadius: "0 28px 28px 0" }}>
+            <div className="absolute right-0 top-0 bottom-0 w-[45%] sm:w-[40%] overflow-hidden rounded-r-2xl md:rounded-r-[28px]">
               <img
                 src={bentoFeedingBottle}
                 alt="Baby feeding bottle"
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -159,13 +158,11 @@ const BentoProductRange = () => {
           {/* ── CELL 2 — Nipples (col 8-12, row 1) ── */}
           <div
             data-bento
-            className="cursor-pointer overflow-hidden relative"
+            className="cursor-pointer overflow-hidden relative p-6 sm:p-8 md:p-10 rounded-2xl md:rounded-[28px]"
             style={{
               gridColumn: "8 / 13",
               gridRow: "1 / 2",
               background: PLUM,
-              borderRadius: 28,
-              padding: 40,
               opacity: 0,
               transform: "translateY(20px)",
               transition: `all 0.7s ${APPLE_EASE}`,
@@ -186,13 +183,14 @@ const BentoProductRange = () => {
               src={bentoNipple}
               alt=""
               loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
               style={{ opacity: 0.15, borderRadius: 28 }}
             />
-            <div className="relative z-10">
-              <Droplets className="mb-4 h-12 w-12" style={{ color: GOLD }} />
-              <h3 style={{ fontFamily: FONT_HEADING, fontSize: 32, color: "#fff" }}>Nipples</h3>
-              <p className="mt-3" style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.8, color: "rgba(255,255,255,0.70)" }}>
+            <div className="relative z-10 min-w-0">
+              <Droplets className="mb-3 sm:mb-4 h-10 w-10 sm:h-12 sm:w-12" style={{ color: GOLD }} />
+              <h3 className="text-xl sm:text-2xl md:text-[32px]" style={{ fontFamily: FONT_HEADING, color: "#fff" }}>Nipples</h3>
+              <p className="mt-2 sm:mt-3 text-sm sm:text-[15px]" style={{ fontFamily: FONT_BODY, lineHeight: 1.8, color: "rgba(255,255,255,0.70)" }}>
                 Crafted with soft, high-quality materials to provide a natural feeding experience and reliable performance.
               </p>
             </div>
@@ -205,20 +203,18 @@ const BentoProductRange = () => {
           <div
             ref={stat.ref}
             data-bento
-            className="flex flex-col items-center justify-center text-center"
+            className="flex flex-col items-center justify-center text-center p-6 sm:p-8 md:p-10 rounded-2xl md:rounded-[28px]"
             style={{
               gridColumn: "8 / 10",
               gridRow: "2 / 3",
               background: GOLD,
-              borderRadius: 28,
-              padding: 40,
               opacity: 0,
               transform: "scale(0.96)",
               transition: `all 0.7s ${APPLE_EASE}`,
               transitionDelay: "0.2s",
             }}
           >
-            <span style={{ fontFamily: FONT_HEADING, fontSize: 72, lineHeight: 1, color: "#fff" }}>
+            <span className="text-5xl sm:text-6xl md:text-[72px] leading-none" style={{ fontFamily: FONT_HEADING, color: "#fff" }}>
               {stat.count}+
             </span>
             <span
@@ -257,7 +253,7 @@ const BentoProductRange = () => {
             >
               &ldquo;
             </span>
-            <p style={{ fontFamily: FONT_HEADING, fontSize: 20, fontStyle: "italic", color: PLUM, lineHeight: 1.5, textAlign: "center" }}>
+            <p className="text-base sm:text-lg md:text-xl" style={{ fontFamily: FONT_HEADING, fontStyle: "italic", color: PLUM, lineHeight: 1.5, textAlign: "center" }}>
               Crafted for little hands, trusted by loving mothers.
             </p>
           </div>
@@ -265,15 +261,12 @@ const BentoProductRange = () => {
           {/* ── CELL 5 — Oral Hygiene (col 1-12, row 3) ── */}
           <div
             data-bento
-            className="cursor-pointer overflow-hidden relative"
+            className="cursor-pointer overflow-hidden relative p-6 sm:p-8 md:p-10 lg:p-14 rounded-2xl md:rounded-[28px] min-h-[180px] sm:min-h-[200px]"
             style={{
               gridColumn: "1 / 13",
               gridRow: "3 / 4",
               background: `radial-gradient(ellipse at center, rgba(201,168,76,0.12), transparent 70%)`,
               backgroundColor: PLUM,
-              borderRadius: 28,
-              padding: 56,
-              minHeight: 200,
               opacity: 0,
               transform: "translateY(30px)",
               transition: `all 0.7s ${APPLE_EASE}`,
@@ -283,12 +276,12 @@ const BentoProductRange = () => {
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = GOLD; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "transparent"; }}
           >
-            <div className="relative z-10 grid items-center gap-8 md:grid-cols-3">
-              <div>
-                <SmilePlus className="mb-3 h-10 w-10" style={{ color: GOLD }} />
-                <h3 style={{ fontFamily: FONT_HEADING, fontSize: 36, color: "#fff" }}>Oral Hygiene</h3>
+            <div className="relative z-10 grid items-center gap-4 sm:gap-6 md:gap-8 md:grid-cols-3">
+              <div className="min-w-0">
+                <SmilePlus className="mb-2 sm:mb-3 h-8 w-8 sm:h-10 sm:w-10" style={{ color: GOLD }} />
+                <h3 className="text-2xl sm:text-3xl md:text-[36px]" style={{ fontFamily: FONT_HEADING, color: "#fff" }}>Oral Hygiene</h3>
               </div>
-              <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.8, color: "rgba(255,255,255,0.72)" }}>
+              <p className="text-sm sm:text-base min-w-0" style={{ fontFamily: FONT_BODY, lineHeight: 1.8, color: "rgba(255,255,255,0.72)" }}>
                 Gentle baby oral brushes designed to introduce early dental care in a safe and effective way.
               </p>
               <div className="hidden md:block" />
@@ -306,6 +299,7 @@ const BentoProductRange = () => {
                 src={bottleBrush}
                 alt="Baby oral care"
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
               {/* Fade overlay */}
