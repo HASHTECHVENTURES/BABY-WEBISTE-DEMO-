@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import productsHeroBg from "@/assets/products-hero-bg.jpg";
 import { Baby, Droplets, SmilePlus, ShieldCheck } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -134,15 +135,18 @@ const Products = () => {
   return (
     <>
       {/* HERO */}
-      <section className="bg-primary py-20 md:py-28">
-        <div className="container max-w-3xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-5xl">
+      <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
+        <div className="absolute inset-0">
+          <img src={productsHeroBg} alt="" className="h-full w-full object-cover" />
+        </div>
+        <div className="container relative max-w-3xl text-center py-20 md:py-28">
+          <h1 className="text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
             Our Products
           </h1>
-          <p className="mt-4 text-lg text-primary-foreground/80">
+          <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">
             Precision-manufactured infant feeding and baby care solutions.
           </p>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-primary-foreground/70">
+          <p className="mx-auto mt-4 max-w-xl text-sm text-primary/60">
             Borivli Rubber Works manufactures a focused range of infant feeding
             and baby care products under strict quality standards. Each product
             is designed for safety, durability, and consistent performance.
