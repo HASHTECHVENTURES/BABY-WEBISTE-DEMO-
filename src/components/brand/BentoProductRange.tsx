@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Baby, Droplets, SmilePlus, ArrowRight } from "lucide-react";
 import bentoFeedingBottle from "@/assets/bento-feeding-bottle.png";
 import bentoNipple from "@/assets/bento-nipple.png";
+import bottleBrush from "@/assets/products/bottle-brush.jpg";
 
 const PLUM = "#2d1b1e";
 const GOLD = "#c9a84c";
@@ -302,7 +303,7 @@ const BentoProductRange = () => {
             {/* Right image */}
             <div className="absolute right-0 top-0 bottom-0 w-[35%] overflow-hidden hidden md:block" style={{ borderRadius: "0 28px 28px 0" }}>
               <img
-                src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800"
+                src={bottleBrush}
                 alt="Baby oral care"
                 loading="lazy"
                 className="h-full w-full object-cover"
