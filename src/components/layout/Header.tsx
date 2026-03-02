@@ -33,13 +33,13 @@ const Header = () => {
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-500 animate-nav-fade-down",
         scrolled
-          ? "bg-white/88 shadow-[0_1px_20px_rgba(0,0,0,0.06)] backdrop-blur-[12px]"
-          : "bg-white shadow-[0_1px_20px_rgba(0,0,0,0.06)]"
+          ? "bg-white/88 shadow-[0_1px_20px_rgba(0,0,0,0.06)] backdrop-blur-[12px] border-t-[3px] border-t-[#c9a84c]"
+          : "bg-white shadow-[0_1px_20px_rgba(0,0,0,0.06)] border-t-[3px] border-t-transparent"
       )}
     >
-      <div className="container flex h-[72px] items-center justify-between">
+      <div className={cn("container flex items-center justify-between transition-all duration-500", scrolled ? "h-[60px]" : "h-[72px]")}>
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/" className={cn("flex items-center gap-2 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
           <div className="flex flex-col leading-tight">
             <span className="font-display text-xl font-bold tracking-tight" style={{ color: '#1a1f36' }}>
               Borivli Rubber Works
@@ -60,7 +60,8 @@ const Header = () => {
               key={link.to}
               to={link.to}
               className={cn(
-                "nav-link-underline relative px-3 py-2 font-body text-[13px] font-medium transition-colors",
+                "nav-link-underline relative px-3 py-2 font-body font-medium transition-all duration-500",
+                scrolled ? "text-[12px]" : "text-[13px]",
                 pathname === link.to
                   ? "nav-link-active text-[#1a1f36]"
                   : "text-[#1a1f36]/60 hover:text-[#1a1f36]"
