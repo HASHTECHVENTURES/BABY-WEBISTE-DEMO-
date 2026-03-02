@@ -11,7 +11,7 @@ const quickLinks = [
 
 const Footer = () => {
   return (
-    <footer className="border-t bg-primary text-primary-foreground">
+    <footer className="bg-primary text-primary-foreground">
       <div className="container py-12">
         <div className="grid gap-8 md:grid-cols-3">
           {/* Brand */}
