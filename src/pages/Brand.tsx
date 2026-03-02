@@ -7,6 +7,7 @@ import heroImg from "@/assets/hero-mother-baby.jpg";
 import careTrustImg from "@/assets/brand-care-trust.jpg";
 import manufacturingImg from "@/assets/brand-manufacturing.jpg";
 import mapaLogo from "@/assets/brw-mapa-logo.png";
+import mapaLogoFull from "@/assets/brw-mapa-logo-full.jpeg";
 
 /* ── palette constants ── */
 const PLUM = "#2d1b1e";
@@ -154,6 +155,16 @@ const Brand = () => {
               className="space-y-7 transition-all duration-700"
               style={{ opacity: 0, transform: "translateY(40px)" }}
             >
+              {/* Brand logo */}
+              <div className="mb-2">
+                <img
+                  src={mapaLogoFull}
+                  alt="BRW MA & PA Logo"
+                  className="h-28 w-auto object-contain md:h-36 lg:h-40"
+                  style={{ filter: "invert(1)" }}
+                />
+              </div>
+
               {/* pill badge */}
               <span
                 className="inline-block rounded-full px-4 py-1.5"
