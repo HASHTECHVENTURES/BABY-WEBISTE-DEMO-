@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import logoImg from "@/assets/brw-mapa-logo.jpg";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -40,8 +39,7 @@ const Header = () => {
     >
       <div className={cn("container flex items-center justify-between transition-all duration-500", scrolled ? "h-[60px]" : "h-[72px]")}>
         {/* Logo */}
-        <Link to="/" className={cn("flex items-center gap-3 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
-          <img src={logoImg} alt="BRW Logo" className={cn("rounded-md object-contain transition-all duration-500", scrolled ? "h-9 w-9" : "h-10 w-10")} />
+        <Link to="/" className={cn("flex items-center gap-2 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
           <div className="flex flex-col leading-tight">
             <span className="font-display text-xl font-bold tracking-tight" style={{ color: '#1a1f36' }}>
               Borivli Rubber Works
