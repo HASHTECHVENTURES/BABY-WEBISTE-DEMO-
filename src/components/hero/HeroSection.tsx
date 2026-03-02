@@ -107,12 +107,12 @@ const HeroSection = () => {
         className="relative z-10 flex w-full max-w-2xl flex-col items-start gap-5 pl-6 pb-12 pt-[120px] md:pl-12 md:pb-16 lg:pl-[80px] lg:pb-[80px]">
 
         {/* Badge */}
-        <div
-          className="hero-stagger-1 rounded-full border px-4 py-1.5 font-body text-xs font-medium tracking-wide"
-          style={{ borderColor: '#c9a84c', color: '#c9a84c', background: 'rgba(201,168,76,0.08)' }}>
+        
 
-          Since 1966
-        </div>
+
+
+
+
 
         {/* Headline */}
         <h1 className="hero-stagger-1 w-full text-left font-display text-3xl font-bold leading-[1.2] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
