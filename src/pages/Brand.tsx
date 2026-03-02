@@ -4,6 +4,9 @@ import { Baby, Droplets, SmilePlus, ShieldCheck, Heart, Globe, ShieldHalf } from
 import { Button } from "@/components/ui/button";
 
 import heroImg from "@/assets/hero-mother-baby.jpg";
+import careTrustImg from "@/assets/brand-care-trust.jpg";
+import manufacturingImg from "@/assets/brand-manufacturing.jpg";
+import parentsImg from "@/assets/brand-parents.jpg";
 
 const products = [
   {
@@ -131,18 +134,22 @@ const Brand = () => {
       {/* ─── SECTION 2 — Care You Can Trust ─── */}
       <section className="bg-white py-16 md:py-24 overflow-hidden">
         <div className="container grid items-center gap-12 md:grid-cols-2">
-          {/* Left visual */}
+          {/* Left image */}
           <div
             data-reveal
-            className="flex items-center justify-center transition-all duration-700"
+            className="relative transition-all duration-700"
             style={{ opacity: 0, transform: "translateY(40px) scale(0.8)" }}
           >
             <div
-              className="flex h-[200px] w-[200px] items-center justify-center rounded-3xl"
-              style={{ background: "#fef3ef" }}
-            >
-              <Heart className="h-12 w-12" style={{ color: "#c9a84c" }} />
-            </div>
+              className="absolute top-3 left-3 w-full h-full rounded-[20px]"
+              style={{ border: "2px solid #c9a84c" }}
+            />
+            <img
+              src={careTrustImg}
+              alt="Mother caring for newborn baby"
+              className="relative z-10 w-full rounded-[20px] object-cover shadow-lg"
+              style={{ maxHeight: 420 }}
+            />
           </div>
 
           {/* Right text */}
@@ -279,14 +286,20 @@ const Brand = () => {
             </p>
           </div>
 
-          {/* Right stats card */}
+          {/* Right: image + stats overlay */}
           <div
             data-reveal
-            className="transition-all duration-700 delay-200"
+            className="relative transition-all duration-700 delay-200"
             style={{ opacity: 0, transform: "translateY(40px)" }}
           >
+            <img
+              src={manufacturingImg}
+              alt="Modern manufacturing facility"
+              className="w-full rounded-[20px] object-cover shadow-lg"
+              style={{ maxHeight: 380 }}
+            />
             <div
-              className="rounded-[20px] p-8 grid grid-cols-3 gap-6 text-center"
+              className="mt-4 rounded-[20px] p-6 grid grid-cols-3 gap-6 text-center"
               style={{
                 background: "rgba(255,255,255,0.06)",
                 border: "1px solid rgba(201,168,76,0.3)",
@@ -317,16 +330,15 @@ const Brand = () => {
         className="relative py-16 md:py-24 overflow-hidden"
         style={{ background: "#fdf8f4" }}
       >
-        {/* Decorative blush circle */}
-        <div
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style={{
-            width: 400,
-            height: 400,
-            background: "#fef3ef",
-            opacity: 0.4,
-          }}
-        />
+        {/* Background image */}
+        <div className="pointer-events-none absolute inset-0">
+          <img
+            src={parentsImg}
+            alt=""
+            className="h-full w-full object-cover"
+            style={{ opacity: 0.15 }}
+          />
+        </div>
 
         <div
           data-reveal
