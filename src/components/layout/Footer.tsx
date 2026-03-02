@@ -11,29 +11,50 @@ const quickLinks = [
 
 const Footer = () => {
   return (
-    <footer className="border-t bg-primary text-primary-foreground">
-      <div className="container py-12">
-        <div className="grid gap-8 md:grid-cols-3">
+    <footer style={{ background: '#0f1428' }}>
+      <div className="container py-14">
+        <div className="grid gap-10 md:grid-cols-3">
           {/* Brand */}
           <div>
-            <h3 className="text-lg font-bold">Borivli Rubber Works</h3>
-            <p className="mt-1 text-sm opacity-80">Established 1966</p>
-            <p className="mt-4 text-sm leading-relaxed opacity-70">
+            <h3 className="font-display text-xl font-bold text-white">
+              Borivli Rubber Works
+            </h3>
+            <p
+              className="mt-1 text-sm font-semibold"
+              style={{ color: '#c9a84c', fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Since 1966
+            </p>
+            <p
+              className="mt-4 text-sm leading-relaxed"
+              style={{ color: 'rgba(255,255,255,0.55)', fontFamily: "'DM Sans', sans-serif" }}
+            >
               Manufacturers of high-quality infant feeding and baby care products.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider opacity-80">
+            <h4
+              className="mb-4 text-xs font-semibold uppercase"
+              style={{
+                color: '#c9a84c',
+                letterSpacing: '0.1em',
+                fontFamily: "'DM Sans', sans-serif",
+              }}
+            >
               Quick Links
             </h4>
-            <nav className="flex flex-col gap-2">
+            <nav className="flex flex-col gap-2.5">
               {quickLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="text-sm opacity-70 transition-opacity hover:opacity-100"
+                  className="footer-link text-sm transition-colors duration-200"
+                  style={{
+                    color: 'rgba(255,255,255,0.65)',
+                    fontFamily: "'DM Sans', sans-serif",
+                  }}
                 >
                   {link.label}
                 </Link>
@@ -43,10 +64,20 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider opacity-80">
+            <h4
+              className="mb-4 text-xs font-semibold uppercase"
+              style={{
+                color: '#c9a84c',
+                letterSpacing: '0.1em',
+                fontFamily: "'DM Sans', sans-serif",
+              }}
+            >
               Contact
             </h4>
-            <div className="space-y-2 text-sm opacity-70">
+            <div
+              className="space-y-2 text-sm"
+              style={{ color: 'rgba(255,255,255,0.55)', fontFamily: "'DM Sans', sans-serif" }}
+            >
               <p>Borivli Rubber Works</p>
               <p>Mumbai, India</p>
               <p>info@brw.com</p>
@@ -55,9 +86,20 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-10 border-t border-primary-foreground/20 pt-6 text-center text-xs opacity-60">
-          <p>MA & PA is a brand of Borivli Rubber Works (BRW), Established 1966.</p>
-          <p className="mt-1">
+        <div
+          className="mt-12 pt-6 text-center"
+          style={{ borderTop: '1px solid #c9a84c' }}
+        >
+          <p
+            className="text-xs"
+            style={{ color: 'rgba(255,255,255,0.45)', fontFamily: "'DM Sans', sans-serif" }}
+          >
+            MA & PA is a brand of Borivli Rubber Works (BRW), Established 1966.
+          </p>
+          <p
+            className="mt-1 text-xs"
+            style={{ color: 'rgba(255,255,255,0.45)', fontFamily: "'DM Sans', sans-serif" }}
+          >
             © {new Date().getFullYear()} Borivli Rubber Works. All rights reserved.
           </p>
         </div>

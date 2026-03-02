@@ -282,3 +282,50 @@
 .hero-btn-outline:hover {
   color: #1a1f36 !important;
 }
+
+/* ── Export map pulsing dots ── */
+@keyframes export-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0.2;
+  }
+}
+.export-pulse-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9a84c;
+  animation: export-pulse 2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Footer link hover ── */
+.footer-link {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+}
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #c9a84c;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.footer-link:hover {
+  color: #c9a84c !important;
+}
+.footer-link:hover::after {
+  transform: scaleX(1);
+}
