@@ -1,10 +1,22 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
-import heroImg from "@/assets/hero-mother-baby.jpg";
+import heroImg1 from "@/assets/hero-mother-baby.jpg";
+import heroImg2 from "@/assets/hero-mother-baby-2.png";
+import heroImg3 from "@/assets/hero-mother-baby-3.png";
+
+const heroImages = [heroImg1, heroImg2, heroImg3];
 
 const HeroSection = () => {
   const bgRef = useRef<HTMLDivElement>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -18,13 +30,17 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-screen overflow-hidden flex items-end">
-      {/* ── Parallax Background ── */}
+      {/* ── Parallax Background with Slideshow ── */}
       <div ref={bgRef} className="absolute inset-0 will-change-transform" style={{ top: '-10%', bottom: '-10%' }}>
-        <img
-          src={heroImg}
-          alt="Mother feeding baby with a premium feeding bottle"
-          className="h-full w-full object-cover animate-ken-burns"
-        />
+        {heroImages.map((src, i) => (
+          <img
+            key={i}
+            src={src}
+            alt="Mother and baby"
+            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out"
+            style={{ opacity: i === currentIndex ? 1 : 0 }}
+          />
+        ))}
       </div>
 
       {/* ── Overlay Layer 1: Navy gradient ── */}
