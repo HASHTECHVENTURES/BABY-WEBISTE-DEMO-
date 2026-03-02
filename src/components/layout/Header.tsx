@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import mapaLogo from "@/assets/brw-mapa-logo.png";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -21,6 +22,7 @@ const Header = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const isBrandPage = pathname === "/brand";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -32,25 +34,33 @@ const Header = () => {
     <header
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-500 animate-nav-fade-down",
-        scrolled
-          ? "bg-white/88 shadow-[0_1px_20px_rgba(0,0,0,0.06)] backdrop-blur-[12px] border-t-[3px] border-t-[#c9a84c]"
-          : "bg-white shadow-[0_1px_20px_rgba(0,0,0,0.06)] border-t-[3px] border-t-transparent"
+        isBrandPage
+          ? scrolled
+            ? "bg-[#fdf8f4]/95 shadow-[0_1px_20px_rgba(0,0,0,0.06)] backdrop-blur-[12px] border-t-[3px] border-t-[#c9a84c]"
+            : "bg-[#fdf8f4] shadow-[0_1px_20px_rgba(0,0,0,0.06)] border-t-[3px] border-t-[#c9a84c]"
+          : scrolled
+            ? "bg-white/88 shadow-[0_1px_20px_rgba(0,0,0,0.06)] backdrop-blur-[12px] border-t-[3px] border-t-[#c9a84c]"
+            : "bg-white shadow-[0_1px_20px_rgba(0,0,0,0.06)] border-t-[3px] border-t-transparent"
       )}
     >
       <div className={cn("container flex items-center justify-between transition-all duration-500", scrolled ? "h-[60px]" : "h-[72px]")}>
         {/* Logo */}
-        <Link to="/" className={cn("flex items-center gap-2 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
-          <div className="flex flex-col leading-tight">
-            <span className="font-display text-xl font-bold tracking-tight" style={{ color: '#1a1f36' }}>
-              Borivli Rubber Works
-            </span>
-            <span
-              className="text-[9px] font-medium uppercase"
-              style={{ letterSpacing: '0.2em', color: '#c9a84c' }}
-            >
-              Since 1966
-            </span>
-          </div>
+        <Link to={isBrandPage ? "/brand" : "/"} className={cn("flex items-center gap-2 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
+          {isBrandPage ? (
+            <img src={mapaLogo} alt="MA & PA Logo" className={cn("rounded-lg object-contain transition-all duration-500", scrolled ? "h-9" : "h-10")} />
+          ) : (
+            <div className="flex flex-col leading-tight">
+              <span className="font-display text-xl font-bold tracking-tight" style={{ color: '#1a1f36' }}>
+                Borivli Rubber Works
+              </span>
+              <span
+                className="text-[9px] font-medium uppercase"
+                style={{ letterSpacing: '0.2em', color: '#c9a84c' }}
+              >
+                Since 1966
+              </span>
+            </div>
+          )}
         </Link>
 
         {/* Desktop Nav */}
