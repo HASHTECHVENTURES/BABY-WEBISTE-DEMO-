@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
+import contactHeroBg from "@/assets/contact-hero-bg.jpg";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -30,12 +31,15 @@ const Contact = () => {
   return (
     <>
       {/* HERO */}
-      <section className="bg-primary py-20 md:py-28">
-        <div className="container max-w-3xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-5xl">
+      <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
+        <div className="absolute inset-0">
+          <img src={contactHeroBg} alt="" className="h-full w-full object-cover" />
+        </div>
+        <div className="container relative max-w-3xl text-center py-20 md:py-28">
+          <h1 className="text-3xl font-bold tracking-tight text-primary md:text-5xl drop-shadow-md">
             Contact Us
           </h1>
-          <p className="mt-4 text-lg text-primary-foreground/80">
+          <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">
             Connect with us for product inquiries and partnership opportunities.
           </p>
         </div>
