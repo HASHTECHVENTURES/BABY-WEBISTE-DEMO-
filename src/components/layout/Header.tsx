@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import mapaLogo from "@/assets/brw-mapa-logo.png";
+import mapaLogoFull from "@/assets/brw-mapa-logo-full.jpeg";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -47,7 +47,7 @@ const Header = () => {
         {/* Logo */}
         <Link to={isBrandPage ? "/brand" : "/"} className={cn("flex items-center gap-2 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
           {isBrandPage ? (
-            <img src={mapaLogo} alt="MA & PA Logo" className={cn("rounded-lg object-contain transition-all duration-500", scrolled ? "h-9" : "h-10")} />
+            <img src={mapaLogoFull} alt="MA & PA Logo" className={cn("object-contain transition-all duration-500", scrolled ? "h-10" : "h-12")} style={{ filter: "invert(1)" }} />
           ) : (
             <div className="flex flex-col leading-tight">
               <span className="font-display text-xl font-bold tracking-tight" style={{ color: '#1a1f36' }}>

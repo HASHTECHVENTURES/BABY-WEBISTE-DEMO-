@@ -143,18 +143,6 @@ const Brand = () => {
         className="transition-opacity duration-700"
         style={{ opacity: loaded ? 1 : 0 }}
       >
-        {/* ─── LOGO BANNER ─── */}
-        <section
-          className="flex items-center justify-center pt-28 pb-10"
-          style={{ background: CREAM }}
-        >
-          <img
-            src={mapaLogoFull}
-            alt="BRW MA & PA Logo"
-            className="h-32 w-auto object-contain md:h-40 lg:h-48"
-            style={{ filter: "invert(1)" }}
-          />
-        </section>
 
         {/* ─── SECTION 1 — HERO ─── */}
         <section
