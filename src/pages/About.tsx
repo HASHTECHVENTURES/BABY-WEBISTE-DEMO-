@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import facilityImg from "@/assets/about-facility-wide.jpg";
 import machineryImg from "@/assets/about-machinery-closeup.jpg";
 import mapImg from "@/assets/global-map.jpg";
+import aboutHeroBg from "@/assets/about-hero-bg.jpg";
 
 const techColumns = [
   {
@@ -69,14 +70,20 @@ const About = () => {
   return (
     <>
       {/* HERO */}
-      <section className="bg-primary py-20 md:py-28">
-        <div className="container max-w-3xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-5xl">
-            About Borivli Rubber Works
-          </h1>
-          <p className="mt-4 text-lg text-primary-foreground/80">
-            Manufacturing Excellence in Infant Care Since 1966
-          </p>
+      <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center">
+        <div className="absolute inset-0">
+          <img src={aboutHeroBg} alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to left, rgba(26, 31, 54, 0.92) 40%, rgba(26, 31, 54, 0.4) 100%)' }} />
+        </div>
+        <div className="container relative flex justify-end">
+          <div className="max-w-xl text-right py-20 md:py-28">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+              About Borivli Rubber Works
+            </h1>
+            <p className="mt-4 text-lg text-white/80">
+              Manufacturing Excellence in Infant Care Since 1966
+            </p>
+          </div>
         </div>
       </section>
 
