@@ -70,6 +70,32 @@ const HeroSection = () => {
       {/* ── Overlay Layer 3: Grain texture ── */}
       <div className="absolute inset-0 hero-grain" />
 
+      {/* ── Decorative arc circle ── */}
+      <div
+        className="absolute hidden md:block"
+        style={{
+          right: '-8%',
+          top: '10%',
+          width: '600px',
+          height: '600px',
+          borderRadius: '50%',
+          border: '1px solid rgba(255,255,255,0.12)',
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        className="absolute hidden md:block"
+        style={{
+          right: '5%',
+          top: '25%',
+          width: '350px',
+          height: '350px',
+          borderRadius: '50%',
+          border: '1px solid rgba(255,255,255,0.07)',
+          pointerEvents: 'none',
+        }}
+      />
+
       {/* ── Floating particles ── */}
       <div className="hero-particle" style={{ top: '20%', left: '15%', animationDelay: '0s' }} />
       <div className="hero-particle" style={{ top: '60%', right: '20%', animationDelay: '2s' }} />
