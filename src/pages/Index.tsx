@@ -7,6 +7,7 @@ import HeroSection from "@/components/hero/HeroSection";
 import factoryImg from "@/assets/factory-manufacturing.jpg";
 import brandImg from "@/assets/brand-mapa.jpg";
 import mapImg from "@/assets/global-map.jpg";
+import ctaBgImg from "@/assets/cta-handshake.jpg";
 import categoryBottlesImg from "@/assets/category-feeding-bottles.png";
 import categoryNipplesImg from "@/assets/category-nipples.png";
 import categoryOralImg from "@/assets/category-oral-hygiene.png";
@@ -267,8 +268,12 @@ const Index = () => {
       </section>
 
       {/* ── FINAL CTA ───────────────────────────────────────────── */}
-      <section className="bg-primary py-20 md:py-28">
-        <div className="container mx-auto max-w-2xl space-y-6 text-center">
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={ctaBgImg} alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-primary/85" />
+        </div>
+        <div className="container relative mx-auto max-w-2xl space-y-6 text-center">
           <h2 className="text-2xl font-bold tracking-tight text-primary-foreground md:text-3xl">
             Partner With a Trusted Manufacturer
           </h2>
