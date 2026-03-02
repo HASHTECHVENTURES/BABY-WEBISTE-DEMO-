@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import mapaLogoFull from "@/assets/brw-mapa-logo-full.jpeg";
+import mapaLogoTransparent from "@/assets/brw-mapa-logo-transparent.png";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -43,11 +43,11 @@ const Header = () => {
             : "bg-white shadow-[0_1px_20px_rgba(0,0,0,0.06)] border-t-[3px] border-t-transparent"
       )}
     >
-      <div className={cn("container flex items-center justify-between transition-all duration-500", scrolled ? "h-[60px]" : "h-[72px]")}>
+      <div className={cn("container flex items-center justify-between transition-all duration-500", scrolled ? "h-[70px]" : "h-[85px]")}>
         {/* Logo */}
         <Link to={isBrandPage ? "/brand" : "/"} className={cn("flex items-center gap-2 transition-transform duration-500 origin-left", scrolled && "scale-90")}>
           {isBrandPage ? (
-            <img src={mapaLogoFull} alt="MA & PA Logo" className={cn("object-contain transition-all duration-500", scrolled ? "h-10" : "h-12")} style={{ filter: "invert(1)" }} />
+            <img src={mapaLogoTransparent} alt="MA & PA Logo" className={cn("object-contain transition-all duration-500", scrolled ? "h-14" : "h-16")} />
           ) : (
             <div className="flex flex-col leading-tight">
               <span className="font-display text-xl font-bold tracking-tight" style={{ color: '#1a1f36' }}>
