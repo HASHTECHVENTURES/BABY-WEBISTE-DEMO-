@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Baby, Droplets, SmilePlus, Heart, Globe, ShieldHalf, ArrowRight } from "lucide-react";
+import { Heart, Globe, ShieldHalf } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import BentoProductRange from "@/components/brand/BentoProductRange";
 
 import heroImg from "@/assets/hero-mother-baby.jpg";
-import careTrustImg from "@/assets/brand-care-trust.jpg";
 import manufacturingImg from "@/assets/brand-manufacturing.jpg";
-import mapaLogo from "@/assets/brw-mapa-logo.png";
-import mapaLogoFull from "@/assets/brw-mapa-logo-full.jpeg";
 
 /* ── palette constants ── */
 const PLUM = "#2d1b1e";
@@ -21,26 +19,6 @@ const FONT_HEADING = "'Playfair Display', serif";
 const FONT_BODY = "'Nunito Sans', 'DM Sans', sans-serif";
 
 /* ── products data (content preserved) ── */
-const products = [
-  {
-    icon: Baby,
-    title: "Feeding Bottles",
-    description:
-      "Engineered for safe and comfortable feeding, our bottles are designed to support natural flow while ensuring durability and ease of use.",
-  },
-  {
-    icon: Droplets,
-    title: "Nipples",
-    description:
-      "Crafted with soft, high-quality materials to provide a natural feeding experience and reliable performance.",
-  },
-  {
-    icon: SmilePlus,
-    title: "Oral Hygiene",
-    description:
-      "Gentle baby oral brushes designed to introduce early dental care in a safe and effective way.",
-  },
-];
 
 const features = [
   { icon: Heart, label: "Designed for Natural Feeding" },
@@ -297,100 +275,8 @@ const Brand = () => {
           </div>
         </section>
 
-        {/* ─── SECTION 3 — Bento Grid Product Range ─── */}
-        <section className="py-16 md:py-24 overflow-hidden" style={{ background: CREAM }}>
-          <div className="container space-y-12">
-            <div
-              data-reveal
-              className="text-center transition-all duration-700"
-              style={{ opacity: 0, transform: "translateY(40px)" }}
-            >
-              <h2 style={{ fontFamily: FONT_HEADING, fontSize: "clamp(36px, 4vw, 52px)", color: PLUM }}>
-                Thoughtfully Designed Product Range
-              </h2>
-              <GoldLine className="mx-auto mt-4" width={60} />
-              <p className="mx-auto mt-4 max-w-[500px]" style={{ fontFamily: FONT_BODY, fontSize: 16, color: TEXT }}>
-                MA &amp; PA offers a focused range of infant feeding and baby care
-                products manufactured with precision and care.
-              </p>
-            </div>
-
-            {/* Bento grid */}
-            <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2">
-              {/* Cell 1 — Feeding Bottles (2 col span) */}
-              <div
-                data-reveal
-                className="group cursor-pointer rounded-3xl p-10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl md:col-span-2"
-                style={{ background: BLUSH, opacity: 0, transform: "translateY(40px)" }}
-              >
-                <Baby className="mb-5 h-16 w-16" style={{ color: GOLD }} />
-                <h3 style={{ fontFamily: FONT_HEADING, fontSize: 32, color: PLUM }}>{products[0].title}</h3>
-                <p className="mt-3 max-w-lg" style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.8, color: TEXT }}>
-                  {products[0].description}
-                </p>
-                <ArrowRight className="mt-4 h-5 w-5 transition-transform group-hover:translate-x-1" style={{ color: GOLD }} />
-              </div>
-
-              {/* Cell 2 — Nipples (dark) */}
-              <div
-                data-reveal
-                className="cursor-pointer rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-                style={{ background: PLUM, opacity: 0, transform: "translateY(40px)", transitionDelay: "100ms" }}
-              >
-                <Droplets className="mb-4 h-12 w-12" style={{ color: GOLD }} />
-                <h3 style={{ fontFamily: FONT_HEADING, fontSize: 28, color: "#fff" }}>{products[1].title}</h3>
-                <p className="mt-3" style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.8, color: "rgba(255,255,255,0.7)" }}>
-                  {products[1].description}
-                </p>
-              </div>
-
-              {/* Cell 3 — Stat card */}
-              <div
-                data-reveal
-                className="flex cursor-pointer flex-col items-center justify-center rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-                style={{ background: CREAM, border: `1px solid ${ROSE}`, opacity: 0, transform: "translateY(40px)", transitionDelay: "200ms" }}
-              >
-                <span style={{ fontFamily: FONT_HEADING, fontSize: 80, lineHeight: 1, color: GOLD }}>58+</span>
-                <span
-                  className="mt-2 text-center"
-                  style={{ fontFamily: FONT_BODY, fontSize: 14, textTransform: "uppercase", letterSpacing: "0.1em", color: PLUM }}
-                >
-                  Years of Manufacturing Excellence
-                </span>
-              </div>
-
-              {/* Cell 4 — Quote card */}
-              <div
-                data-reveal
-                className="flex cursor-pointer items-center justify-center rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-                style={{ background: BLUSH, opacity: 0, transform: "translateY(40px)", transitionDelay: "300ms" }}
-              >
-                <p className="text-center" style={{ fontFamily: FONT_HEADING, fontSize: 22, fontStyle: "italic", color: GOLD, lineHeight: 1.5 }}>
-                  &ldquo;Crafted for little hands, trusted by loving mothers.&rdquo;
-                </p>
-              </div>
-
-              {/* Cell 5 — Oral Hygiene (2 col span) */}
-              <div
-                data-reveal
-                className="cursor-pointer rounded-3xl bg-white p-10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl md:col-span-2"
-                style={{ borderTop: `3px solid ${GOLD}`, opacity: 0, transform: "translateY(40px)", transitionDelay: "400ms" }}
-              >
-                <div className="flex flex-col gap-6 md:flex-row md:items-start">
-                  <div className="flex-shrink-0">
-                    <SmilePlus className="h-14 w-14" style={{ color: GOLD }} />
-                    <h3 className="mt-3" style={{ fontFamily: FONT_HEADING, fontSize: 28, color: PLUM }}>
-                      {products[2].title}
-                    </h3>
-                  </div>
-                  <p className="md:mt-4" style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.8, color: TEXT }}>
-                    {products[2].description}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* ─── SECTION 3 — Apple-Style Bento Grid Product Range ─── */}
+        <BentoProductRange />
 
         {/* ─── SECTION 4 — Manufactured with Precision ─── */}
         <section className="py-16 md:py-24 overflow-hidden" style={{ background: BLUSH }}>
