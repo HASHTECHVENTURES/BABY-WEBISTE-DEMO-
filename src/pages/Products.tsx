@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import productsHeroBg from "@/assets/products-hero-bg.jpg";
-import { Baby, Droplets, SmilePlus, ShieldCheck } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Baby, Droplets, SmilePlus, ShieldCheck, Heart, Utensils, Shield, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -13,6 +12,18 @@ import siliconeNippleStd from "@/assets/products/silicone-nipple-std.jpg";
 import siliconeNippleWide from "@/assets/products/silicone-nipple-wide.jpg";
 import nippleShield from "@/assets/products/nipple-shield.jpg";
 import bottleBrush from "@/assets/products/bottle-brush.jpg";
+import breastPump from "@/assets/products/breast-pump.jpg";
+import siliconeTeether from "@/assets/products/silicone-teether.jpg";
+import waterTeether from "@/assets/products/water-teether.jpg";
+import feedingBowl from "@/assets/products/feeding-bowl.jpg";
+import feedingPlate from "@/assets/products/feeding-plate.jpg";
+import pacifier from "@/assets/products/pacifier.jpg";
+import socketCover from "@/assets/products/socket-cover.jpg";
+import powderPuff from "@/assets/products/powder-puff.jpg";
+
+/* ── Shared types & components ── */
+
+import CategorySection from "@/components/products/CategorySection";
 
 /* ------------------------------------------------------------------ */
 /*  PRODUCT DATA                                                       */
@@ -27,14 +38,14 @@ const feedingBottles = [
     image: feedingBottleCurvy,
   },
   {
-    name: "Standard Feeding Bottle – 250 ml",
+    name: "Wide Neck Feeding Bottle – 250 ml",
     features: ["Wide-neck opening for easy cleaning", "Graduated volume markings"],
     material: "BPA-free polypropylene",
     age: "6–18 months",
     image: feedingBottleWide1,
   },
   {
-    name: "Premium Feeding Bottle – 150 ml",
+    name: "Wide Neck Feeding Bottle – 150 ml",
     features: ["Natural-flow nipple compatibility", "Leak-resistant cap"],
     material: "BPA-free polypropylene with silicone nipple",
     age: "0–12 months",
@@ -42,27 +53,88 @@ const feedingBottles = [
   },
 ];
 
+const breastPumps = [
+  {
+    name: "Manual Breast Pump – Std Neck",
+    features: ["Strong suction design", "125 ml bottle capacity"],
+    material: "BPA-free polypropylene with silicone cushion",
+    age: "For nursing mothers",
+    image: breastPump,
+  },
+];
+
 const nipples = [
   {
-    name: "Silicone Nipple – Slow Flow",
-    features: ["Ultra-soft silicone construction", "Anti-collapse design"],
+    name: "Standard Silicone Nipple",
+    features: ["Available in Small, Medium & Large", "Anti-collapse design"],
     material: "Medical-grade silicone",
-    age: "0–3 months",
+    age: "0–12 months",
     image: siliconeNippleStd,
   },
   {
-    name: "Silicone Nipple – Medium Flow",
+    name: "Wide Neck Silicone Nipple",
     features: ["Natural latch-on shape", "Consistent flow rate"],
     material: "Medical-grade silicone",
-    age: "3–6 months",
+    age: "0–12 months",
     image: siliconeNippleWide,
   },
   {
-    name: "Rubber Nipple – Universal Fit",
-    features: ["Durable natural rubber compound", "Compatible with standard bottles"],
-    material: "Natural rubber",
-    age: "0–12 months",
+    name: "Silicone Protective Nipple Shield",
+    features: ["Comes with protective case", "Ultra-thin silicone construction"],
+    material: "Medical-grade silicone",
+    age: "For nursing mothers",
     image: nippleShield,
+  },
+];
+
+const teethers = [
+  {
+    name: "Silicone Baby Teether",
+    features: ["Fun animal shapes", "Textured surfaces for gum relief"],
+    material: "Food-grade silicone",
+    age: "3 months and above",
+    image: siliconeTeether,
+  },
+  {
+    name: "Water Filled Teether – Multi Color",
+    features: ["Cooling relief when refrigerated", "Easy-grip ring handle"],
+    material: "BPA-free plastic with purified water fill",
+    age: "3 months and above",
+    image: waterTeether,
+  },
+];
+
+const feedingAccessories = [
+  {
+    name: "Baby Feeding Bowl – 2 Pcs",
+    features: ["Stackable design", "Microwave & dishwasher safe"],
+    material: "BPA-free polypropylene",
+    age: "6 months and above",
+    image: feedingBowl,
+  },
+  {
+    name: "Baby Feeding Plate – 2 Pcs",
+    features: ["Divided sections for portion control", "Non-slip base"],
+    material: "BPA-free polypropylene",
+    age: "6 months and above",
+    image: feedingPlate,
+  },
+  {
+    name: "Baby Bottle Brush",
+    features: ["Dual brush set for bottle & nipple", "Durable twisted-wire handle"],
+    material: "Nylon bristles with PP handle",
+    age: "All ages",
+    image: bottleBrush,
+  },
+];
+
+const pacifiers = [
+  {
+    name: "Baby Pacifier – Orthodontic & Rounded",
+    features: ["Available in orthodontic & rounded shapes", "BPA-free shield design"],
+    material: "Medical-grade silicone with PP shield",
+    age: "0–12 months",
+    image: pacifier,
   },
 ];
 
@@ -76,82 +148,39 @@ const oralHygiene = [
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  PRODUCT CARD COMPONENT                                             */
-/* ------------------------------------------------------------------ */
+const babySafety = [
+  {
+    name: "Safety Electric Socket Plug Cover Guards",
+    features: ["Child-proof design", "Easy insert & remove for adults"],
+    material: "Durable ABS plastic",
+    age: "All ages",
+    image: socketCover,
+  },
+];
 
-interface Product {
-  name: string;
-  features: string[];
-  material: string;
-  age: string;
-  image: string;
-}
-
-const ProductCard = ({ product }: { product: Product }) => (
-  <Card className="border bg-card shadow-sm transition-shadow hover:shadow-md">
-    <CardContent className="space-y-4 p-6">
-      <div className="flex h-40 items-center justify-center rounded-md bg-secondary overflow-hidden">
-        <img src={product.image} alt={product.name} className="h-full w-full object-cover" loading="lazy" />
-      </div>
-      <h3 className="text-base font-semibold text-foreground">{product.name}</h3>
-      <ul className="space-y-1">
-        {product.features.map((f) => (
-          <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-            {f}
-          </li>
-        ))}
-      </ul>
-      <div className="space-y-1 text-sm text-muted-foreground">
-        <p><span className="font-medium text-foreground">Material:</span> {product.material}</p>
-        <p><span className="font-medium text-foreground">Age:</span> {product.age}</p>
-      </div>
-      <Button variant="outline" size="sm" className="w-full" asChild>
-        <Link to="/contact">View Details</Link>
-      </Button>
-    </CardContent>
-  </Card>
-);
-
-/* ------------------------------------------------------------------ */
-/*  CATEGORY SECTION COMPONENT                                         */
-/* ------------------------------------------------------------------ */
-
-interface CategoryProps {
-  icon: React.ElementType;
-  title: string;
-  description: string;
-  products: Product[];
-}
-
-const CategorySection = ({ icon: Icon, title, description, products: items, bg }: CategoryProps & { bg?: string }) => (
-  <section className={`py-20 md:py-28 ${bg ?? ""}`}>
-    <div className="container space-y-10">
-      <div className="mx-auto max-w-2xl space-y-4 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent">
-          <Icon className="h-7 w-7 text-primary" />
-        </div>
-        <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">{title}</h2>
-        <p className="leading-relaxed text-muted-foreground">{description}</p>
-      </div>
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((p) => (
-          <ProductCard key={p.name} product={p} />
-        ))}
-      </div>
-    </div>
-  </section>
-);
+const babyCare = [
+  {
+    name: "Baby Powder Puff",
+    features: ["Ultra-soft puff material", "Compact storage case"],
+    material: "Soft cotton puff with PP case",
+    age: "0 months and above",
+    image: powderPuff,
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /*  PAGE                                                               */
 /* ------------------------------------------------------------------ */
 
+const allCategories = [
+  "Feeding Bottles", "Breast Pumps", "Nipples", "Teethers",
+  "Feeding Accessories", "Pacifiers", "Oral Hygiene", "Baby Safety", "Baby Care",
+];
+
 const Products = () => {
   return (
     <>
-      {/* HERO — content in right-side blank space */}
+      {/* HERO */}
       <section className="relative min-h-[420px] md:min-h-[500px] overflow-hidden flex items-center justify-end">
         <div className="absolute inset-0 overflow-hidden">
           <img src={productsHeroBg} alt="" className="page-hero-img" />
@@ -163,9 +192,9 @@ const Products = () => {
           <p className="mt-4 text-lg text-primary/70 drop-shadow-sm">
             Precision-manufactured infant feeding and baby care solutions.
           </p>
-          <div className="mt-6 flex flex-wrap justify-end gap-3">
-            {["Feeding Bottles", "Nipples", "Oral Hygiene"].map((label) => (
-              <Badge key={label} variant="secondary" className="px-4 py-1.5 text-xs shadow-sm">
+          <div className="mt-6 flex flex-wrap justify-end gap-2">
+            {allCategories.map((label) => (
+              <Badge key={label} variant="secondary" className="px-3 py-1 text-xs shadow-sm">
                 {label}
               </Badge>
             ))}
@@ -181,12 +210,46 @@ const Products = () => {
         products={feedingBottles}
       />
 
+      {/* BREAST PUMPS */}
+      <CategorySection
+        icon={Heart}
+        title="Breast Pumps"
+        description="Designed for comfort and efficiency, our manual breast pumps provide strong suction with ergonomic design to support nursing mothers."
+        products={breastPumps}
+        bg="bg-secondary"
+      />
+
       {/* NIPPLES */}
       <CategorySection
         icon={Droplets}
-        title="Nipples"
-        description="Manufactured using precision molding techniques, our nipples are crafted for safety, softness, and reliable performance. Designed to ensure consistent flow and durability."
+        title="Nipples & Shields"
+        description="Manufactured using precision molding techniques, our nipples and shields are crafted for safety, softness, and reliable performance."
         products={nipples}
+      />
+
+      {/* TEETHERS */}
+      <CategorySection
+        icon={SmilePlus}
+        title="Teethers"
+        description="Safe and soothing teethers designed to provide relief during teething. Available in fun shapes and cooling water-filled options."
+        products={teethers}
+        bg="bg-secondary"
+      />
+
+      {/* FEEDING ACCESSORIES */}
+      <CategorySection
+        icon={Utensils}
+        title="Feeding Accessories"
+        description="Complete your baby feeding setup with our range of bowls, plates, and bottle brushes — all designed for safety and convenience."
+        products={feedingAccessories}
+      />
+
+      {/* PACIFIERS */}
+      <CategorySection
+        icon={Baby}
+        title="Pacifiers"
+        description="Available in orthodontic and rounded styles, our pacifiers are designed to soothe and comfort babies safely."
+        products={pacifiers}
         bg="bg-secondary"
       />
 
@@ -194,8 +257,25 @@ const Products = () => {
       <CategorySection
         icon={SmilePlus}
         title="Oral Hygiene"
-        description="Our baby oral hygiene products are designed to introduce safe and gentle early dental care. Manufactured with careful material selection and strict quality control."
+        description="Our baby oral hygiene products are designed to introduce safe and gentle early dental care."
         products={oralHygiene}
+      />
+
+      {/* BABY SAFETY */}
+      <CategorySection
+        icon={Shield}
+        title="Baby Safety"
+        description="Keep your little ones safe with our range of child-proofing products designed for everyday home safety."
+        products={babySafety}
+        bg="bg-secondary"
+      />
+
+      {/* BABY CARE */}
+      <CategorySection
+        icon={Sparkles}
+        title="Baby Care"
+        description="Gentle everyday care products designed with the softest materials for your baby's delicate skin."
+        products={babyCare}
       />
 
       {/* QUALITY ASSURANCE */}
