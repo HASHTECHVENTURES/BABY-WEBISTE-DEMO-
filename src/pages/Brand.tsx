@@ -1,12 +1,11 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Baby, Droplets, SmilePlus, ShieldCheck, Heart, Globe, ShieldHalf } from "lucide-react";
+import { Baby, Droplets, SmilePlus, Heart, Globe, ShieldHalf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import heroImg from "@/assets/hero-mother-baby.jpg";
 import careTrustImg from "@/assets/brand-care-trust.jpg";
 import manufacturingImg from "@/assets/brand-manufacturing.jpg";
-import parentsImg from "@/assets/brand-parents.jpg";
 
 const products = [
   {
@@ -75,9 +74,8 @@ const Brand = () => {
   return (
     <div ref={wrapRef}>
       {/* ─── SECTION 1 — HERO ─── */}
-      <section style={{ background: "#fdf8f4" }} className="py-16 md:py-24 overflow-hidden">
+      <section style={{ background: "#fdf8f4" }} className="py-12 md:py-20 overflow-hidden">
         <div className="container grid items-center gap-12 md:grid-cols-2">
-          {/* Left text */}
           <div
             data-reveal
             className="space-y-6 transition-all duration-700"
@@ -111,13 +109,11 @@ const Brand = () => {
             </p>
           </div>
 
-          {/* Right image with gold offset frame */}
           <div
             data-reveal
             className="relative transition-all duration-700 delay-200"
             style={{ opacity: 0, transform: "translateY(40px)" }}
           >
-            {/* Gold offset frame */}
             <div
               className="absolute top-3 left-3 w-full h-full rounded-[20px]"
               style={{ border: "2px solid #c9a84c" }}
@@ -132,27 +128,25 @@ const Brand = () => {
       </section>
 
       {/* ─── SECTION 2 — Care You Can Trust ─── */}
-      <section className="bg-white py-16 md:py-24 overflow-hidden">
+      <section className="bg-white py-12 md:py-20 overflow-hidden">
         <div className="container grid items-center gap-12 md:grid-cols-2">
-          {/* Left image */}
           <div
             data-reveal
             className="relative transition-all duration-700"
             style={{ opacity: 0, transform: "translateY(40px) scale(0.8)" }}
           >
             <div
-              className="absolute top-3 left-3 w-full h-full rounded-[20px]"
-              style={{ border: "2px solid #c9a84c" }}
+              className="absolute -bottom-3 -right-3 w-full h-full rounded-[20px]"
+              style={{ border: "2px solid #c9a84c", zIndex: 0 }}
             />
             <img
               src={careTrustImg}
               alt="Mother caring for newborn baby"
-              className="relative z-10 w-full rounded-[20px] object-cover shadow-lg"
-              style={{ maxHeight: 420 }}
+              className="relative z-10 w-full rounded-[20px] object-cover"
+              style={{ maxHeight: 420, boxShadow: "0 20px 60px rgba(0,0,0,0.12)" }}
             />
           </div>
 
-          {/* Right text */}
           <div
             data-reveal
             className="space-y-6 transition-all duration-700 delay-150"
@@ -183,10 +177,10 @@ const Brand = () => {
 
       {/* ─── SECTION 3 — Product Range ─── */}
       <section
-        className="py-16 md:py-24 overflow-hidden"
+        className="py-12 md:py-20 overflow-hidden"
         style={{ background: "linear-gradient(180deg, #fdf8f4 0%, #fef3ef 100%)" }}
       >
-        <div className="container space-y-12 text-center">
+        <div className="container space-y-10 text-center">
           <div
             data-reveal
             className="mx-auto max-w-xl space-y-4 transition-all duration-700"
@@ -210,7 +204,7 @@ const Brand = () => {
               <div
                 key={product.title}
                 data-reveal
-                className="group rounded-[20px] bg-white p-8 text-center transition-all duration-[350ms]"
+                className="group rounded-[20px] bg-white p-10 text-center transition-all duration-300 cursor-pointer"
                 style={{
                   opacity: 0,
                   transform: "translateY(40px)",
@@ -221,8 +215,8 @@ const Brand = () => {
                 }}
                 onMouseEnter={(e) => {
                   const el = e.currentTarget;
-                  el.style.transform = "translateY(-10px)";
-                  el.style.boxShadow = "0 16px 50px rgba(0,0,0,0.12)";
+                  el.style.transform = "translateY(-8px)";
+                  el.style.boxShadow = "0 20px 60px rgba(0,0,0,0.14)";
                   el.style.border = "1px solid #c9a84c";
                   el.style.borderTop = "3px solid #c9a84c";
                 }}
@@ -235,10 +229,10 @@ const Brand = () => {
                 }}
               >
                 <div
-                  className="mx-auto mb-5 flex h-[60px] w-[60px] items-center justify-center rounded-full"
+                  className="mx-auto mb-6 flex h-[72px] w-[72px] items-center justify-center rounded-full"
                   style={{ background: "#fef3ef" }}
                 >
-                  <product.icon className="h-7 w-7" style={{ color: "#c9a84c" }} />
+                  <product.icon className="h-12 w-12" style={{ color: "#c9a84c" }} />
                 </div>
                 <h3
                   className="font-display text-[26px] mb-3"
@@ -259,9 +253,8 @@ const Brand = () => {
       </section>
 
       {/* ─── SECTION 4 — Manufactured with Precision ─── */}
-      <section className="py-16 md:py-24 overflow-hidden" style={{ background: "#1a1f36" }}>
+      <section className="py-12 md:py-20 overflow-hidden" style={{ background: "#1a1f36" }}>
         <div className="container grid items-center gap-12 md:grid-cols-2">
-          {/* Left text */}
           <div
             data-reveal
             className="space-y-6 transition-all duration-700"
@@ -286,35 +279,35 @@ const Brand = () => {
             </p>
           </div>
 
-          {/* Right: image + stats overlay */}
           <div
             data-reveal
-            className="relative transition-all duration-700 delay-200"
+            className="space-y-5 transition-all duration-700 delay-200"
             style={{ opacity: 0, transform: "translateY(40px)" }}
           >
             <img
               src={manufacturingImg}
               alt="Modern manufacturing facility"
               className="w-full rounded-[20px] object-cover shadow-lg"
-              style={{ maxHeight: 380 }}
+              style={{ maxHeight: 320 }}
             />
             <div
-              className="mt-4 rounded-[20px] p-6 grid grid-cols-3 gap-6 text-center"
+              className="rounded-2xl p-6 grid grid-cols-3 gap-4 text-center"
               style={{
                 background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(201,168,76,0.3)",
+                border: "1px solid rgba(201,168,76,0.30)",
               }}
             >
               {stats.map((s) => (
                 <div key={s.label}>
                   <div
-                    className="font-display text-[48px] leading-none"
+                    className="font-display text-[52px] leading-none"
                     style={{ color: "#c9a84c" }}
                   >
                     {s.value}
                   </div>
                   <div
-                    className="mt-2 font-body text-[13px] uppercase tracking-wider text-white"
+                    className="mt-2 font-body text-[11px] uppercase text-white"
+                    style={{ letterSpacing: "0.1em" }}
                   >
                     {s.label}
                   </div>
@@ -327,22 +320,12 @@ const Brand = () => {
 
       {/* ─── SECTION 5 — Supporting Parents ─── */}
       <section
-        className="relative py-16 md:py-24 overflow-hidden"
+        className="py-12 md:py-20 overflow-hidden"
         style={{ background: "#fdf8f4" }}
       >
-        {/* Background image */}
-        <div className="pointer-events-none absolute inset-0">
-          <img
-            src={parentsImg}
-            alt=""
-            className="h-full w-full object-cover"
-            style={{ opacity: 0.15 }}
-          />
-        </div>
-
         <div
           data-reveal
-          className="container relative mx-auto max-w-3xl space-y-6 text-center transition-all duration-700"
+          className="container mx-auto max-w-3xl space-y-6 text-center transition-all duration-700"
           style={{ opacity: 0, transform: "translateY(40px)" }}
         >
           <h2
@@ -369,11 +352,14 @@ const Brand = () => {
             families.
           </p>
 
-          {/* Feature points */}
-          <div className="flex flex-wrap items-center justify-center gap-8 pt-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             {features.map((f) => (
-              <div key={f.label} className="flex items-center gap-2">
-                <f.icon className="h-5 w-5" style={{ color: "#c9a84c" }} />
+              <div
+                key={f.label}
+                className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5"
+                style={{ border: "1px solid #e8e0d0" }}
+              >
+                <div className="h-2 w-2 rounded-full" style={{ background: "#c9a84c" }} />
                 <span
                   className="font-body text-[14px] font-medium"
                   style={{ color: "#1a1f36" }}
@@ -388,10 +374,9 @@ const Brand = () => {
 
       {/* ─── SECTION 6 — CTA ─── */}
       <section
-        className="relative py-16 md:py-24 overflow-hidden"
+        className="relative py-12 md:py-20 overflow-hidden"
         style={{ background: "#1a1f36" }}
       >
-        {/* Diagonal texture + gold glow */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -412,7 +397,7 @@ const Brand = () => {
           className="container relative mx-auto max-w-2xl space-y-6 text-center transition-all duration-700"
           style={{ opacity: 0, transform: "translateY(40px)" }}
         >
-          <h2 className="font-display text-[56px] leading-tight tracking-tight text-white">
+          <h2 className="font-display text-[52px] leading-tight tracking-tight text-white">
             Discover the MA &amp; PA Collection
           </h2>
           <p className="font-body text-[17px]" style={{ color: "rgba(255,255,255,0.70)" }}>
