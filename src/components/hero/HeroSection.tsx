@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import heroImg1 from "@/assets/hero-mother-baby.jpg";
 import heroImg2 from "@/assets/hero-mother-baby-2.png";
-import heroImg3 from "@/assets/hero-mother-baby-3.png";
 
-const heroImages = [heroImg1, heroImg2, heroImg3];
+const heroImages = [heroImg1, heroImg2];
 
 const HeroSection = () => {
   const bgRef = useRef<HTMLDivElement>(null);
