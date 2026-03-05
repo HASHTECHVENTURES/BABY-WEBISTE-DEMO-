@@ -1,16 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
 
-const quickLinks = [
-  { label: "Home", to: "/" },
-  { label: "About Us", to: "/about" },
-  { label: "MA & PA", to: "/brand" },
-  { label: "Products", to: "/products" },
-  { label: "Manufacturing", to: "/manufacturing" },
-  { label: "Certifications", to: "/certifications" },
-  { label: "Export", to: "/export" },
-  { label: "Contact", to: "/contact" },
-];
-
 const PLUM = "#2d1b1e";
 const GOLD = "#c9a84c";
 const FOOTER_BG = "#1e293b"; /* dark slate – distinct from navy */
@@ -29,7 +18,7 @@ const Footer = () => {
       className={isBrand ? "" : "text-primary-foreground"}
     >
       <div className="container py-8 sm:py-10 md:py-12">
-        <div className="grid gap-6 sm:gap-8 md:grid-cols-3">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
           {/* Brand */}
           <div>
             <h3
@@ -52,41 +41,7 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4
-              className="mb-3 text-sm font-semibold uppercase tracking-wider"
-              style={
-                isBrand
-                  ? { color: GOLD, fontFamily: "'Nunito Sans', sans-serif", fontSize: 11, letterSpacing: "0.15em" }
-                  : { opacity: 0.8 }
-              }
-            >
-              Quick Links
-            </h4>
-            <nav className="flex flex-col gap-2">
-              {quickLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="text-sm transition-colors duration-200"
-                  style={
-                    isBrand
-                      ? { color: "rgba(255,255,255,0.6)", fontFamily: "'Nunito Sans', sans-serif" }
-                      : { opacity: 0.7 }
-                  }
-                  onMouseEnter={(e) => {
-                    if (isBrand) (e.currentTarget as HTMLElement).style.color = GOLD;
-                  }}
-                  onMouseLeave={(e) => {
-                    if (isBrand) (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.6)";
-                  }}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
+
 
           {/* Contact Info */}
           <div>
