@@ -318,3 +318,218 @@
 .hero-btn-outline:hover {
   color: #1a1f36 !important;
 }
+
+/* ── Trust bar marquee ── */
+@keyframes trust-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.trust-marquee-track {
+  animation: trust-marquee 45s linear infinite;
+}
+
+.trust-marquee-bar:hover .trust-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ── Trust bar gold shimmer (every 3s) ── */
+@keyframes trust-shimmer {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+.trust-shimmer {
+  animation: trust-shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Bento product grid (12 col) ── */
+.bento-product-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .bento-product-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-product-grid .bento-cell {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+}
+
+.bento-cell {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.bento-cell.bento-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── OEM/ODM full-screen split ── */
+@media (min-width: 1024px) {
+  .oem-odm-left {
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  }
+  .oem-odm-right {
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%, 0 0);
+  }
+}
+
+.oem-odm-cta:hover {
+  box-shadow: 0 20px 40px rgba(201, 168, 76, 0.35);
+}
+
+/* ── MA & PA floating card ── */
+@keyframes mapa-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.mapa-float-card {
+  animation: mapa-float 3s ease-in-out infinite;
+}
+
+.mapa-cta:hover {
+  background-color: #c9a84c !important;
+  color: #2d1b1e !important;
+}
+
+/* ── Certifications section ── */
+.cert-row {
+  border-left: 3px solid transparent;
+}
+.cert-row:hover {
+  background: rgba(201, 168, 76, 0.08);
+  border-left-color: #c9a84c;
+}
+.cert-row:hover .cert-row-desc {
+  color: rgba(255, 255, 255, 1) !important;
+}
+.cert-learn-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Export section: pulsing dots ── */
+.export-dot {
+  width: 12px;
+  height: 12px;
+}
+.export-dot-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c9a84c;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.export-dot-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: #c9a84c;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.export-dot-pulse-1 {
+  width: 12px;
+  height: 12px;
+  animation: export-pulse-1 2s ease-in-out infinite;
+}
+.export-dot-pulse-2 {
+  width: 12px;
+  height: 12px;
+  animation: export-pulse-2 2.5s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+@keyframes export-pulse-1 {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+@keyframes export-pulse-2 {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+.export-pill:hover {
+  background: #c9a84c !important;
+  color: #1a1f36 !important;
+}
+.export-map-cta:hover {
+  background: #c9a84c !important;
+  color: #1a1f36 !important;
+  border-color: #c9a84c;
+}
+
+/* ── CTA section ── */
+.cta-particle {
+  animation: cta-particle-float 12s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes cta-particle-float {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.15;
+  }
+  25% {
+    transform: translate(8px, -12px);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(-6px, -20px);
+    opacity: 0.12;
+  }
+  75% {
+    transform: translate(10px, -8px);
+    opacity: 0.18;
+  }
+}
+.cta-btn-distributor:hover {
+  background: #c9a84c !important;
+  color: #1a1f36 !important;
+}
+.cta-btn-oem:hover {
+  background: #1a1f36 !important;
+  color: white !important;
+  border-color: #1a1f36 !important;
+}
