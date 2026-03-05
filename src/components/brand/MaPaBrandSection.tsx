@@ -70,7 +70,7 @@ export default function MaPaBrandSection() {
               </div>
               <div className="mapa-float-card absolute right-4 top-6 z-20 flex items-center gap-2 rounded-2xl bg-white px-5 py-3 shadow-lg" style={{ borderRadius: 16 }}>
                 <Heart className="h-5 w-5 shrink-0" style={{ color: GOLD }} aria-hidden />
-                <span className="text-[13px] font-medium" style={{ fontFamily: "'DM Sans', sans-serif", color: NAVY }}>Trusted by Mothers</span>
+                <span className="text-[13px] font-medium" style={{ fontFamily: "'DM Sans', sans-serif", color: NAVY }}>Trusted by 1000s of Mothers</span>
               </div>
               <div className="absolute bottom-6 left-6 z-20 rounded-full px-5 py-2" style={{ backgroundColor: GOLD }}>
                 <span className="font-serif italic text-white" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "14px" }}>Est. 1966</span>
