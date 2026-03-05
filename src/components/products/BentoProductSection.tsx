@@ -242,7 +242,7 @@ export default function BentoProductSection({ categories }: { categories: Catego
             style={{ backgroundColor: NAVY, color: "#FFFFFF", padding: "16px 48px" }}
           >
             <Link to="/products" className="gap-2">
-              Download Full Catalogue <ArrowRight className="h-4 w-4" />
+              View More Products <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
         </div>
