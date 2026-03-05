@@ -1,93 +1,45 @@
 
-# Complete MA & PA Brand Page Redesign
 
-## Overview
-A total visual overhaul of the Brand page and Footer (when on `/brand`) to create a warm luxury lifestyle aesthetic -- completely distinct from the corporate BRW site. The navbar is NOT touched.
+## Plan: Complete Homepage Rewrite with Final Content
 
-## Files Modified
-1. **`src/pages/Brand.tsx`** -- Complete rewrite of all 6 sections + scroll progress bar + new animations
-2. **`src/components/layout/Footer.tsx`** -- Conditional deep plum styling when on `/brand` route
-3. **`index.html`** -- Add Playfair Display and Nunito Sans Google Fonts
+The current homepage has 7 sections (Hero, Legacy, Featured Products, Brand, Why Choose BRW, Certifications, Global Export, CTA). The user wants a completely restructured 9-section homepage plus updated hero and footer content.
 
-## Design System Changes
-- **Headings**: Switch from Cormorant Garamond to **Playfair Display** (serif, bolder)
-- **Body text**: Switch from DM Sans to **Nunito Sans** (softer, rounder)
-- **Color palette**: Navy replaced by **Deep Plum #2d1b1e** as primary dark; add **Dusty Rose #e8c4b8**; keep Gold #c9a84c and Cream #fdf8f4
-- **Background rhythm**: Alternate cream and blush -- never plain white
+### Changes Required
 
-## Section-by-Section Plan
+**1. Hero Section (`src/components/hero/HeroSection.tsx`)**
+- Add badge: "Since 1966 — Trusted Worldwide"
+- Update subtext to: "Trusted baby care manufacturer since 1966."
+- Headline and buttons already match — no change needed
 
-### Scroll Progress Bar (new)
-- Fixed gold bar at top of page (3px height, z-9999) that fills as user scrolls
-- Managed via `useEffect` scroll listener in Brand component
+**2. Complete rewrite of `src/pages/Index.tsx`** — replace all existing sections with:
 
-### Section 1 -- Hero (100vh)
-- Full viewport height with blush gradient background (135deg, cream to dusty rose)
-- 2-column: left 55% text / right 45% image
-- Gold pill badge "A Brand by Borivli Rubber Works" at top
-- Heading in Playfair Display 64px deep plum
-- 80px gold decorative line
-- Body text in Nunito Sans 17px #5a4a4a
-- 3 trust badges as blush pills: "BIS Certified" / "Safety Tested" / "Since 1966"
-- Right: hero image in tall rounded rect (32px radius) with 400px blush circle decoration behind it
-- Floating "Trusted by Mothers" card with infinite float animation
-- Load animation: staggered word reveal for heading, image slides from right
+| # | Section | Key Elements |
+|---|---------|-------------|
+| 2 | Trust Bar | Horizontal strip with 5 trust badges (Est. 1966, ISO, BIS, OEM/ODM, 50+ Countries) |
+| 3 | Products | 6 category cards (Feeding Bottles, Sipper & Training Cups, Breast Pumps, Teethers & Soothers, Oral Hygiene, Baby Care & Safety) each with emoji icon, description, 4 bullet features, "View Products" button. Bottom: "Download Full Catalogue" button |
+| 4 | OEM/ODM | Text section with 3 bullet points + "Enquire for OEM/ODM" button |
+| 5 | Stats | 4 animated count-up stats (58+ Years, 3 Facilities, 50+ Countries, 4 Certifications) |
+| 6 | MA & PA Brand | Brand image + copy + "Explore MA & PA" button |
+| 7 | Certifications | 4 cert badges (ISO 9001, BIS, CE, FDA) with updated heading/subtext |
+| 8 | Global Export | Map image + 5 country flags + updated copy |
+| 9 | CTA | Updated heading "Let's Build Something Great Together" with 2 buttons: "Become a Distributor" + "Request OEM/ODM Quote" |
 
-### Section 2 -- "Care You Can Trust" (Editorial Strip)
-- Full-width deep plum #2d1b1e background -- dramatic contrast
-- 3-column layout: gold quote mark + heading | paragraph 1 | paragraph 2 + italic tagline
-- Stagger animation from bottom
+**3. Footer (`src/components/layout/Footer.tsx`)**
+- Update tagline to: "Because your baby isn't just a customer — they are our inspiration."
+- Update quick links: Home, About Us, MA & PA, Products, Manufacturing, Certifications, Export, Contact
+- Update address: "102, Matrupriya CHS Ltd, Near Satva Hotel, Link Road, Chikoowadi, Borivali West, Mumbai — 400 092"
 
-### Section 3 -- Product Range (Bento Grid)
-- Cream background, Playfair Display 52px heading
-- CSS Grid bento layout (3 cols, 2 rows):
-  - Cell 1 (2-col span): Feeding Bottles -- blush card, large
-  - Cell 2: Nipples -- dark plum card, white text
-  - Cell 3: Stat card "58+" gold number
-  - Cell 4: Quote card, italic Playfair gold
-  - Cell 5 (2-col span): Oral Hygiene -- wide white card, gold top border
-- All cards hover: lift -6px, deeper shadow, 0.3s
-- Stagger animate on scroll
+### Technical Details
 
-### Section 4 -- "Manufactured with Precision"
-- Blush #fef3ef background
-- 2-column: left text + stat pills / right image with gold offset frame
-- "Our Manufacturing" gold pill tag
-- Heading Playfair 52px plum
-- 3 stat pills (white, rounded 50px) with gold numbers
-- Factory image with parallax (0.6x scroll speed) and gold frame offset 16px
-- Animate text from left, image from right
+- The 6 product category cards will be a new data-driven grid component within Index.tsx
+- Stats section will use a simple count-up animation (IntersectionObserver + requestAnimationFrame), similar to what already exists in `BentoProductRange.tsx`
+- Trust bar will be a slim horizontal section with icons from lucide-react
+- Country flags will use emoji flags as specified
+- "Download Full Catalogue" button will link to `/products` (or a PDF if available)
+- All sections follow the existing alternating background pattern and design system
 
-### Section 5 -- "Supporting Parents" (Dark Lifestyle)
-- Deep plum #2d1b1e background
-- Large centered Playfair 60px white heading + gold underline
-- Body Nunito 18px white/72% centered
-- 3 feature cards: glass-morphism style (white/6% bg, gold border)
-  - Gold Lucide icons, white text
-  - Hover: gold border, lift -6px
-- Stagger cards from bottom
+### Files to Edit
+- `src/components/hero/HeroSection.tsx` — add badge, update subtext
+- `src/pages/Index.tsx` — full rewrite with 9 new sections
+- `src/components/layout/Footer.tsx` — update links, tagline, address
 
-### Section 6 -- CTA
-- Warm blush gradient matching hero
-- Heading Playfair 64px deep plum
-- Large decorative blush glow circle (600px, blur 80px) behind heading
-- Pill-shaped button: deep plum bg, cream text, Playfair italic
-- Hover: gold bg, plum text, scale 1.03
-- Scale-in animation from 0.9
-
-### Footer (conditional)
-- Detect `/brand` route via `useLocation()`
-- When on brand page: deep plum #2d1b1e bg, gold 3px top border gradient
-- Logo text in Playfair white, "Established 1966" in gold
-- Column headings: gold uppercase Nunito 11px
-- Links: white/60% with gold hover
-- Bottom bar: white/10% border, Nunito 12px white/40%
-- On all other pages: footer stays exactly as-is
-
-## Technical Details
-- Fonts loaded via Google Fonts link in `index.html` and applied via inline `fontFamily` styles (page-scoped, won't affect other pages)
-- All animations use Intersection Observer via enhanced `useScrollReveal` hook
-- Parallax effect on manufacturing image via scroll event listener
-- Floating card animation via CSS `@keyframes` defined inline or in the component
-- Scroll progress bar via scroll event listener updating a fixed div's width
-- All content text preserved exactly as-is -- only styling and layout changes
