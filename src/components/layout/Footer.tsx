@@ -1,14 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
 
 const quickLinks = [
-  { label: "About BRW", to: "/about" },
-  { label: "Our Brand – MA & PA", to: "/brand" },
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "MA & PA", to: "/brand" },
   { label: "Products", to: "/products" },
-  { label: "Oral Hygiene", to: "/oral-hygiene" },
   { label: "Manufacturing", to: "/manufacturing" },
   { label: "Certifications", to: "/certifications" },
   { label: "Export", to: "/export" },
-  { label: "Parenting Guide", to: "/parenting-guide" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -49,7 +48,7 @@ const Footer = () => {
               className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed max-w-sm"
               style={isBrand ? { color: "rgba(255,255,255,0.6)", fontFamily: "'Nunito Sans', sans-serif" } : { opacity: 0.7 }}
             >
-              Manufacturers of high-quality infant feeding and baby care products.
+              Because your baby isn't just a customer — they are our inspiration.
             </p>
           </div>
 
@@ -110,8 +109,10 @@ const Footer = () => {
               }
             >
               <p>Borivli Rubber Works</p>
-              <p>Mumbai, India</p>
-              <p>info@brw.co.in</p>
+              <p>102, Matrupriya CHS Ltd, Near Satva Hotel,</p>
+              <p>Link Road, Chikoowadi, Borivali West,</p>
+              <p>Mumbai — 400 092, India</p>
+              <p className="mt-2">info@brw.co.in</p>
             </div>
           </div>
         </div>
