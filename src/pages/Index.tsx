@@ -1,153 +1,255 @@
 import { Link } from "react-router-dom";
-import { Baby, Factory, ShieldCheck, Globe, Award, Droplets, SmilePlus, ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  Award, ShieldCheck, Globe, Factory, Baby,
+  ArrowRight, Check, Download,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import HeroSection from "@/components/hero/HeroSection";
-import { feedingBottles, nipples } from "@/data/products";
 
-import factoryImg from "@/assets/factory-manufacturing.jpg";
 import brandImg from "@/assets/brand-mapa.jpg";
 import mapImg from "@/assets/global-map.jpg";
 import ctaBgImg from "@/assets/cta-handshake.jpg";
 
 /* ------------------------------------------------------------------ */
-/*  DATA                                                               */
+/*  TRUST BAR DATA                                                     */
 /* ------------------------------------------------------------------ */
-
-// Featured products for homepage: 3 products, then link to full Products page
-const featuredProducts = [
-  feedingBottles[0], // Standard Feeding Bottle – 125 ml
-  feedingBottles[1], // Wide Neck Feeding Bottle – 250 ml
-  nipples[0],        // Standard Silicone Nipple
+const trustBadges = [
+  { icon: Award, label: "Est. 1966" },
+  { icon: ShieldCheck, label: "ISO Certified" },
+  { icon: ShieldCheck, label: "BIS Certified" },
+  { icon: Factory, label: "OEM / ODM Factory" },
+  { icon: Globe, label: "50+ Export Countries" },
 ];
 
-const strengths = [
+/* ------------------------------------------------------------------ */
+/*  PRODUCT CATEGORIES                                                 */
+/* ------------------------------------------------------------------ */
+const productCategories = [
   {
-    icon: Award,
-    title: "Established 1966",
-    description:
-      "Decades of manufacturing excellence and industry expertise.",
+    emoji: "🍼",
+    title: "Feeding Bottles",
+    description: "Designed to mimic natural breastfeeding — safe, comfortable and trusted by mothers since 1966.",
+    features: ["BPA Free & Food Grade Material", "Wide Neck & Standard Neck options", "Anti-Colic Design", "Available in Glass & Plastic"],
   },
   {
-    icon: Factory,
-    title: "Advanced Manufacturing",
-    description:
-      "From dipping to compression and injection molding technologies.",
+    emoji: "🥤",
+    title: "Sipper & Training Cups",
+    description: "From baby's first sip to independent drinking — we have every stage covered.",
+    features: ["Leak Proof Design", "Soft & Hard Spout options", "Easy Grip Handles", "BPA Free"],
   },
   {
-    icon: ShieldCheck,
-    title: "Quality & Compliance",
-    description:
-      "Products manufactured under strict quality control systems aligned with international standards.",
+    emoji: "🤱",
+    title: "Breast Pumps & Accessories",
+    description: "Supporting every mother's feeding journey with gentle, effective and easy to use products.",
+    features: ["Compact Silicone Breast Pumps", "Manual & Easy Squeeze Design", "Soft & Skin Friendly Material", "Includes Nipple Shield & Puller"],
   },
   {
-    icon: Globe,
-    title: "Global Reach",
-    description:
-      "Exporting to multiple international markets with trusted partnerships.",
+    emoji: "🧸",
+    title: "Teethers & Soothers",
+    description: "Soothing sore gums safely — made from soft food grade silicone for happy babies.",
+    features: ["100% Food Grade Silicone", "Multiple Fun Shapes & Colors", "Water Filled & Standard options", "Easy to Hold & Clean"],
   },
+  {
+    emoji: "🦷",
+    title: "Oral Hygiene",
+    description: "Building healthy habits from day one — gentle oral care products made for tiny mouths.",
+    features: ["Silicone Finger Toothbrush", "Orthodontic & Rounded Pacifiers", "Tongue Cleaners for Kids", "Standard & Wide Neck Nipples"],
+  },
+  {
+    emoji: "🧴",
+    title: "Baby Care & Safety",
+    description: "Everything a parent needs to keep their little one safe, clean and comfortable every day.",
+    features: ["Baby Nail Clippers", "Silicone Nasal Aspirator", "Medicine Dropper & Spoon", "Safety Socket Plug Guards"],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/*  STATS DATA                                                         */
+/* ------------------------------------------------------------------ */
+const stats = [
+  { value: 58, suffix: "+", label: "Years of Manufacturing" },
+  { value: 3, suffix: "", label: "Production Facilities" },
+  { value: 50, suffix: "+", label: "Export Countries" },
+  { value: 4, suffix: "", label: "International Certifications" },
 ];
 
 const certBadges = ["ISO 9001 : 2015", "BIS Certified", "CE Marking", "FDA Compliant"];
 
+const exportCountries = [
+  { flag: "🇸🇦", name: "Middle East" },
+  { flag: "🇺🇸", name: "USA" },
+  { flag: "🇮🇱", name: "Israel" },
+  { flag: "🇷🇺", name: "Russia" },
+  { flag: "🇿🇦", name: "South Africa" },
+];
+
+/* ------------------------------------------------------------------ */
+/*  COUNT-UP HOOK                                                      */
+/* ------------------------------------------------------------------ */
+function useCountUp(target: number, duration = 1200) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          const start = performance.now();
+          const step = (now: number) => {
+            const progress = Math.min((now - start) / duration, 1);
+            setCount(Math.floor(progress * target));
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target, duration]);
+
+  return { count, ref };
+}
+
+/* ------------------------------------------------------------------ */
+/*  STAT CARD                                                          */
+/* ------------------------------------------------------------------ */
+const StatCard = ({ value, suffix, label }: { value: number; suffix: string; label: string }) => {
+  const { count, ref } = useCountUp(value);
+  return (
+    <div ref={ref} className="text-center space-y-2">
+      <p className="text-4xl font-bold text-primary-foreground md:text-5xl">
+        {count}{suffix}
+      </p>
+      <p className="text-sm text-primary-foreground/70">{label}</p>
+    </div>
+  );
+};
+
 /* ------------------------------------------------------------------ */
 /*  PAGE                                                               */
 /* ------------------------------------------------------------------ */
-
 const Index = () => {
   return (
     <>
-      {/* ── HERO ─────────────────────────────────────────────────── */}
+      {/* ── 1. HERO ──────────────────────────────────────────────── */}
       <HeroSection />
 
-      {/* ── SECTION 1 – OUR LEGACY ──────────────────────────────── */}
-      <section className="py-20 md:py-28">
-        <div className="container grid items-center gap-12 md:grid-cols-2">
-          <div className="space-y-6">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              A Legacy of Trust Since 1966
-            </h2>
-            <p className="leading-relaxed text-muted-foreground">
-              Established in 1966, Borivli Rubber Works (BRW) has been a trusted
-              manufacturer of infant feeding and baby care products for decades.
-              Our journey began with specialized rubber dipping processes and has
-              evolved into advanced compression and injection molding
-              technologies.
-            </p>
-            <p className="leading-relaxed text-muted-foreground">
-              With a deep commitment to quality, safety, and innovation, we
-              continue to deliver products that meet the highest international
-              standards.
-            </p>
-          </div>
-
-          <div className="overflow-hidden rounded-lg shadow-lg">
-            <img
-              src={factoryImg}
-              alt="BRW manufacturing facility with modern production equipment"
-              className="h-full w-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
+      {/* ── 2. TRUST BAR ─────────────────────────────────────────── */}
+      <section className="border-y border-border bg-secondary">
+        <div className="container py-5">
+          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+            {trustBadges.map((b) => (
+              <div key={b.label} className="flex items-center gap-2 text-muted-foreground">
+                <b.icon className="h-4 w-4 text-primary" />
+                <span className="text-xs font-semibold uppercase tracking-wider">{b.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── SECTION 2 – FEATURED PRODUCTS ────────────────────────── */}
-      <section className="bg-secondary py-20 md:py-28">
-        <div className="container space-y-12 text-center">
-          <div className="mx-auto max-w-2xl space-y-4">
+      {/* ── 3. PRODUCTS ──────────────────────────────────────────── */}
+      <section className="py-20 md:py-28">
+        <div className="container space-y-12">
+          <div className="mx-auto max-w-2xl space-y-4 text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Our Product Categories
+              Everything a Baby Needs. Crafted by Experts.
             </h2>
             <p className="text-muted-foreground">
-              A few of our infant feeding and baby care products. Explore the
-              full range on our Products page.
+              Available for wholesale, retail &amp; OEM/ODM. Inquire for catalogue.
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProducts.map((product) => (
-              <Card
-                key={product.name}
-                className="border-none bg-card shadow-md transition-shadow hover:shadow-lg"
-              >
+            {productCategories.map((cat) => (
+              <Card key={cat.title} className="border bg-card shadow-sm transition-shadow hover:shadow-md">
                 <CardContent className="flex flex-col gap-4 p-6">
-                  <div
-                    className="relative w-full overflow-hidden rounded-md bg-background"
-                    style={{ aspectRatio: "3/4" }}
-                  >
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="h-full w-full object-contain object-center"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl">{cat.emoji}</span>
+                    <h3 className="text-lg font-semibold text-foreground">{cat.title}</h3>
                   </div>
-                  <h3 className="text-base font-semibold text-foreground line-clamp-2">
-                    {product.name}
-                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{cat.description}</p>
+                  <ul className="space-y-1.5">
+                    {cat.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button asChild variant="outline" size="sm" className="mt-auto w-fit gap-1.5">
+                    <Link to="/products">
+                      View Products <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          <div className="pt-4">
+          <div className="text-center pt-4">
             <Button asChild size="lg" className="gap-2">
               <Link to="/products">
-                View all products
-                <ArrowRight className="h-4 w-4" />
+                <Download className="h-4 w-4" />
+                Download Full Catalogue
               </Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* ── SECTION 3 – OUR BRAND: MA & PA ──────────────────────── */}
+      {/* ── 4. OEM / ODM ─────────────────────────────────────────── */}
+      <section className="bg-secondary py-20 md:py-28">
+        <div className="container mx-auto max-w-3xl space-y-6 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+            Your Brand. Our Expertise.
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Borivli Rubber Works is a trusted OEM/ODM factory for all babycare products.
+            We manufacture under your brand name with full customization — packaging, colors, and design.
+          </p>
+          <ul className="mx-auto flex flex-col items-center gap-3 pt-2">
+            {["Custom Branding & Private Label", "Bulk Orders Welcome", "International Export Ready"].map((item) => (
+              <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Check className="h-4 w-4 text-primary" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div className="pt-4">
+            <Button asChild size="lg">
+              <Link to="/contact">Enquire for OEM/ODM</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 5. STATS ─────────────────────────────────────────────── */}
+      <section className="py-20 md:py-28 overflow-hidden" style={{ background: 'hsl(var(--brw-navy, 228 40% 13%))' }}>
+        <div className="container space-y-10 text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-primary-foreground md:text-3xl">
+            Decades of Trust in Every Number.
+          </h2>
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {stats.map((s) => (
+              <StatCard key={s.label} {...s} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. MA & PA BRAND ─────────────────────────────────────── */}
       <section className="py-20 md:py-28">
         <div className="container grid items-center gap-12 md:grid-cols-2">
-          <div className="order-2 overflow-hidden rounded-lg shadow-lg md:order-1">
+          <div className="overflow-hidden rounded-lg shadow-lg">
             <img
               src={brandImg}
               alt="MA & PA baby care product range display"
@@ -156,80 +258,45 @@ const Index = () => {
               decoding="async"
             />
           </div>
-
-          <div className="order-1 space-y-6 md:order-2">
+          <div className="space-y-6">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Our Brand – MA &amp; PA
+              Meet MA &amp; PA — Where Every First Feels Special.
             </h2>
             <p className="leading-relaxed text-muted-foreground">
-              MA &amp; PA is our dedicated baby care brand focused on delivering
-              comfort, safety, and reliability for parents and infants alike.
-              Designed with care and manufactured with precision, MA &amp; PA
-              products combine emotional warmth with technical excellence.
-            </p>
-            <p className="leading-relaxed text-muted-foreground">
-              Every product under MA &amp; PA reflects our legacy of quality and
-              our commitment to supporting parents at every stage of early
-              childhood.
+              Our dedicated baby care brand — combining the warmth of parenthood with
+              decades of manufacturing precision. Every product is crafted with love,
+              certified for safety, and trusted by mothers.
             </p>
             <Button asChild>
-              <Link to="/brand">Discover MA &amp; PA</Link>
+              <Link to="/brand">Explore MA &amp; PA</Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* ── SECTION 4 – WHY CHOOSE BRW ──────────────────────────── */}
-      <section className="bg-accent py-20 md:py-28">
-        <div className="container space-y-12 text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-            Why Choose Borivli Rubber Works
-          </h2>
-
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {strengths.map((s) => (
-              <div key={s.title} className="flex flex-col items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-card shadow-sm">
-                  <s.icon className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="font-semibold text-foreground">{s.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {s.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 5 – CERTIFICATIONS ──────────────────────────── */}
-      <section className="py-20 md:py-28">
+      {/* ── 7. CERTIFICATIONS ────────────────────────────────────── */}
+      <section className="bg-secondary py-20 md:py-28">
         <div className="container space-y-10 text-center">
           <div className="mx-auto max-w-2xl space-y-4">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Certified for Quality and Safety
+              Every Product. Every Standard. Every Time.
             </h2>
             <p className="text-muted-foreground">
-              Our manufacturing processes adhere to recognized national and
-              international quality standards, including ISO and BIS
-              certifications. Every product is developed with safety, durability,
-              and compliance at its core.
+              We are proud to hold certifications from renowned national and
+              international bodies — ensuring safety, quality and excellence in every product.
             </p>
           </div>
-
           <div className="flex flex-wrap items-center justify-center gap-4">
             {certBadges.map((label) => (
               <div
                 key={label}
                 className="flex h-20 items-center justify-center rounded-lg border bg-card px-8 shadow-sm"
               >
-                <span className="text-sm font-semibold tracking-wide text-foreground">
-                  {label}
-                </span>
+                <span className="text-sm font-semibold tracking-wide text-foreground">{label}</span>
               </div>
             ))}
           </div>
-          <div className="pt-6">
+          <div className="pt-4">
             <Button asChild variant="outline">
               <Link to="/certifications">Learn more about our certifications</Link>
             </Button>
@@ -237,27 +304,29 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── SECTION 6 – GLOBAL PRESENCE ─────────────────────────── */}
-      <section className="bg-secondary py-20 md:py-28">
+      {/* ── 8. GLOBAL EXPORT ─────────────────────────────────────── */}
+      <section className="py-20 md:py-28">
         <div className="container grid items-center gap-12 md:grid-cols-2">
           <div className="space-y-6">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Global Export Presence
+              Trusted Across 50+ Countries. Loved by Millions of Babies.
             </h2>
             <p className="leading-relaxed text-muted-foreground">
               Borivli Rubber Works proudly exports infant feeding and baby care
-              products to key international markets including the Middle East,
-              USA, Israel, Russia, and South Africa.
+              products to key international markets. We partner with distributors
+              worldwide to deliver reliable, high-quality baby care solutions.
             </p>
-            <p className="leading-relaxed text-muted-foreground">
-              We partner with distributors worldwide to deliver reliable,
-              high-quality baby care solutions.
-            </p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              {exportCountries.map((c) => (
+                <span key={c.name} className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <span className="text-lg">{c.flag}</span> {c.name}
+                </span>
+              ))}
+            </div>
             <Button asChild variant="outline" className="mt-4">
-              <Link to="/export">Explore export opportunities</Link>
+              <Link to="/export">Explore Export Opportunities</Link>
             </Button>
           </div>
-
           <div className="overflow-hidden rounded-lg">
             <img
               src={mapImg}
@@ -270,7 +339,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── FINAL CTA ───────────────────────────────────────────── */}
+      {/* ── 9. CTA ───────────────────────────────────────────────── */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img src={ctaBgImg} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
@@ -278,10 +347,10 @@ const Index = () => {
         </div>
         <div className="container relative mx-auto max-w-2xl space-y-4 sm:space-y-6 text-center px-4">
           <h2 className="text-xl font-bold tracking-tight text-primary-foreground sm:text-2xl md:text-3xl">
-            Partner With a Trusted Manufacturer
+            Let's Build Something Great Together.
           </h2>
           <p className="text-sm sm:text-base text-primary-foreground/80">
-            Whether you are a distributor, retailer, or international partner,
+            Whether you are a distributor, retailer, or international partner —
             Borivli Rubber Works is ready to collaborate with you.
           </p>
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2">
@@ -294,7 +363,7 @@ const Index = () => {
               className="border-white/40 bg-transparent text-white hover:bg-white/10 w-full xs:w-auto min-h-[44px] touch-manipulation"
               asChild
             >
-              <Link to="/contact">Contact Us</Link>
+              <Link to="/contact">Request OEM/ODM Quote</Link>
             </Button>
           </div>
         </div>

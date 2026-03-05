@@ -93,11 +93,11 @@ const HeroSection = () => {
         className="relative z-10 flex w-full max-w-2xl flex-col items-start gap-4 sm:gap-5 px-4 pl-5 pb-10 pt-[100px] sm:pl-6 sm:pb-12 sm:pt-[120px] md:pl-12 md:pb-16 lg:pl-[80px] lg:pb-[80px]">
 
         {/* Badge */}
-        
-
-
-
-
+        <span
+          className="hero-stagger-1 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-white/90 backdrop-blur-sm"
+        >
+          Since 1966 — Trusted Worldwide
+        </span>
 
 
         {/* Headline */}
@@ -107,7 +107,8 @@ const HeroSection = () => {
         </h1>
 
         {/* Subtext */}
-        <p className="hero-stagger-4 max-w-xl font-body text-sm leading-[1.6] text-white/90 sm:text-base md:text-lg">High-quality infant feeding bottles, nipples, and baby oral hygiene products — crafted with safety, precision, and care.
+        <p className="hero-stagger-4 max-w-xl font-body text-sm leading-[1.6] text-white/90 sm:text-base md:text-lg">
+          Trusted baby care manufacturer since 1966.
         </p>
 
         {/* Buttons */}
