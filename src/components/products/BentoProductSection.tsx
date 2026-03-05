@@ -5,6 +5,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+import bentoFeedingBottle from "@/assets/bento-feeding-bottle-hero.png";
+import bentoSipperCup from "@/assets/bento-sipper-cup.png";
+import bentoBreastPump from "@/assets/bento-breast-pump.png";
+import bentoTeether from "@/assets/bento-teether.png";
+import bentoOralHygiene from "@/assets/bento-oral-hygiene.png";
+
 const GOLD = "#c9a84c";
 const NAVY = "#1A1F36";
 const CREAM = "#FDF8F4";
@@ -19,11 +25,11 @@ type Category = {
 const STAGGER_DELAYS = ["0s", "0.1s", "0.15s", "0.2s", "0.25s", "0.3s"];
 
 const BENTO_IMAGES = {
-  feeding: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600",
-  sipper: "https://images.unsplash.com/photo-1563208723-4af0e89af2e8?w=200",
-  breastPump: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400",
-  teether: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=200",
-  oral: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300",
+  feeding: bentoFeedingBottle,
+  sipper: bentoSipperCup,
+  breastPump: bentoBreastPump,
+  teether: bentoTeether,
+  oral: bentoOralHygiene,
   babyCare: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500",
 };
 

@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 
 const NAVY = "#1A1F36";
 const GOLD = "#c9a84c";
-const OEM_IMAGE = "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600";
+import factoryImage from "@/assets/factory-manufacturing.jpg";
+const OEM_IMAGE = factoryImage;
 const OEM_IMAGE_RIGHT = "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=500";
 
 const FEATURES = [
@@ -60,18 +61,6 @@ export default function OemOdmSection() {
         }}
       />
 
-      {/* Watermark */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display font-bold text-white"
-        style={{
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "clamp(120px, 18vw, 200px)",
-          opacity: 0.04,
-          lineHeight: 1,
-        }}
-      >
-        OEM ODM
-      </div>
 
       <div className="relative z-10 flex min-h-screen flex-col lg:flex-row">
         {/* LEFT — 55% with diagonal clip */}
