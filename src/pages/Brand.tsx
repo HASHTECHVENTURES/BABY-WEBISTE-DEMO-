@@ -158,9 +158,7 @@ const Brand = () => {
                   color: PLUM,
                 }}
               >
-                MA &amp; PA – Designed with Care,
-                <br />
-                Made with Precision
+                MA &amp; PA – Designed with Care, Made with Precision
               </h1>
 
               <GoldLine />
