@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Baby, ArrowRight, Check, Heart, SmilePlus, Shield, UtensilsCrossed,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import bentoFeedingBottle from "@/assets/bento-feeding-bottle-hero.png";
@@ -14,7 +12,6 @@ import bentoOralHygiene from "@/assets/bento-oral-hygiene.png";
 const GOLD = "#c9a84c";
 const NAVY = "#1A1F36";
 const CREAM = "#FDF8F4";
-
 
 type Category = {
   title: string;
@@ -32,6 +29,16 @@ const BENTO_IMAGES = {
   oral: bentoOralHygiene,
   babyCare: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500",
 };
+
+// Map card index to products page category filter
+const CARD_LINKS = [
+  "/products",
+  "/products",
+  "/products",
+  "/products",
+  "/products",
+  "/products",
+];
 
 export default function BentoProductSection({ categories }: { categories: Category[] }) {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -68,14 +75,14 @@ export default function BentoProductSection({ categories }: { categories: Catego
 
         <div ref={gridRef} className="bento-product-grid">
           {/* CARD 1 — Feeding Bottles: col 1-7, row 1-2 */}
-          <div
-            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-2 ${visible ? "bento-visible" : ""}`}
-            style={{ gridColumn: "1 / 8", gridRow: "1 / 3", backgroundColor: NAVY, transitionDelay: visible ? STAGGER_DELAYS[0] : undefined, border: "1px solid transparent" }}
+          <Link
+            to={CARD_LINKS[0]}
+            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-2 no-underline ${visible ? "bento-visible" : ""}`}
+            style={{ gridColumn: "1 / 8", gridRow: "1 / 3", backgroundColor: NAVY, transitionDelay: visible ? STAGGER_DELAYS[0] : undefined, border: "1px solid transparent", display: "block" }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = GOLD; e.currentTarget.style.boxShadow = "0 24px 48px rgba(0,0,0,0.2)"; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "transparent"; e.currentTarget.style.boxShadow = ""; }}
           >
             <div className="relative z-10 max-w-[55%]">
-              <Baby className="mb-4 h-8 w-8" style={{ color: GOLD }} />
               <h3 className="mb-3 text-3xl font-bold text-white" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "36px" }}>{card1.title}</h3>
               <p className="mb-4 text-sm leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif", color: "rgba(255,255,255,0.70)" }}>{card1.description}</p>
               <ul className="space-y-2">
@@ -90,21 +97,21 @@ export default function BentoProductSection({ categories }: { categories: Catego
               </div>
             </div>
             <div className="absolute right-0 top-0 bottom-0 w-[45%] overflow-hidden rounded-r-[24px]">
-              <img src={BENTO_IMAGES.feeding} alt="Feeding bottles" className="h-full w-full object-cover" loading="lazy" />
+              <img src={BENTO_IMAGES.feeding} alt="Feeding bottles" className="h-full w-full object-contain object-center" loading="lazy" />
             </div>
             <div className="absolute bottom-8 right-8 z-10">
               <ArrowRight className="h-5 w-5 text-white" />
             </div>
-          </div>
+          </Link>
 
           {/* CARD 2 — Sipper & Training Cups: col 8-12, row 1 */}
-          <div
-            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-1.5 ${visible ? "bento-visible" : ""}`}
-            style={{ gridColumn: "8 / 13", gridRow: "1 / 2", backgroundColor: CREAM, transitionDelay: visible ? STAGGER_DELAYS[1] : undefined, border: "2px solid rgba(201,168,76,0.3)" }}
+          <Link
+            to={CARD_LINKS[1]}
+            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-1.5 no-underline ${visible ? "bento-visible" : ""}`}
+            style={{ gridColumn: "8 / 13", gridRow: "1 / 2", backgroundColor: CREAM, transitionDelay: visible ? STAGGER_DELAYS[1] : undefined, border: "2px solid rgba(201,168,76,0.3)", display: "block" }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = GOLD; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(201,168,76,0.3)"; }}
           >
-            <UtensilsCrossed className="mb-3 h-7 w-7" style={{ color: GOLD }} />
             <h3 className="mb-2 text-2xl font-bold" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "28px", color: NAVY }}>{card2.title}</h3>
             <p className="mb-4 text-sm leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif", color: "#4A5568" }}>{card2.description}</p>
             <ul className="space-y-1.5">
@@ -114,16 +121,17 @@ export default function BentoProductSection({ categories }: { categories: Catego
                 </li>
               ))}
             </ul>
-            <Link to="/products" className="mt-4 inline-block text-sm font-medium hover:underline" style={{ color: GOLD }}>View Products →</Link>
+            <span className="mt-4 inline-block text-sm font-medium group-hover:underline" style={{ color: GOLD }}>View Products →</span>
             <div className="absolute bottom-4 right-4 h-[100px] w-[100px] overflow-hidden rounded-xl">
-              <img src={BENTO_IMAGES.sipper} alt="Sipper cup" className="h-full w-full object-cover" loading="lazy" />
+              <img src={BENTO_IMAGES.sipper} alt="Sipper cup" className="h-full w-full object-contain" loading="lazy" />
             </div>
-          </div>
+          </Link>
 
           {/* CARD 3 — Breast Pumps: col 1-5, row 3 */}
-          <div
-            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-1.5 ${visible ? "bento-visible" : ""}`}
-            style={{ gridColumn: "1 / 6", gridRow: "3 / 4", backgroundColor: "#2D1B2E", transitionDelay: visible ? STAGGER_DELAYS[2] : undefined, border: "1px solid transparent" }}
+          <Link
+            to={CARD_LINKS[2]}
+            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-1.5 no-underline ${visible ? "bento-visible" : ""}`}
+            style={{ gridColumn: "1 / 6", gridRow: "3 / 4", backgroundColor: "#2D1B2E", transitionDelay: visible ? STAGGER_DELAYS[2] : undefined, border: "1px solid transparent", display: "block" }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = GOLD; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "transparent"; }}
           >
@@ -131,7 +139,6 @@ export default function BentoProductSection({ categories }: { categories: Catego
               <img src={BENTO_IMAGES.breastPump} alt="" className="h-full w-full object-cover" loading="lazy" />
             </div>
             <div className="relative z-10">
-              <Heart className="mb-3 h-7 w-7" style={{ color: GOLD }} />
               <h3 className="mb-2 text-2xl font-bold text-white" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "28px" }}>{card3.title}</h3>
               <p className="mb-3 text-sm leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif", color: "rgba(255,255,255,0.70)" }}>{card3.description}</p>
               <ul className="space-y-1.5">
@@ -141,18 +148,18 @@ export default function BentoProductSection({ categories }: { categories: Catego
                   </li>
                 ))}
               </ul>
-              <Link to="/products" className="mt-4 inline-block text-sm font-medium hover:underline" style={{ color: GOLD }}>View Products →</Link>
+              <span className="mt-4 inline-block text-sm font-medium group-hover:underline" style={{ color: GOLD }}>View Products →</span>
             </div>
-          </div>
+          </Link>
 
           {/* CARD 4 — Teethers & Soothers: col 6-8, row 3 */}
-          <div
-            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-1.5 ${visible ? "bento-visible" : ""}`}
-            style={{ gridColumn: "6 / 9", gridRow: "3 / 4", backgroundColor: "#1A3A2A", transitionDelay: visible ? STAGGER_DELAYS[3] : undefined, border: "1px solid transparent" }}
+          <Link
+            to={CARD_LINKS[3]}
+            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-1.5 no-underline ${visible ? "bento-visible" : ""}`}
+            style={{ gridColumn: "6 / 9", gridRow: "3 / 4", backgroundColor: "#1A3A2A", transitionDelay: visible ? STAGGER_DELAYS[3] : undefined, border: "1px solid transparent", display: "block" }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = GOLD; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "transparent"; }}
           >
-            <SmilePlus className="mb-3 h-7 w-7" style={{ color: GOLD }} />
             <h3 className="mb-2 text-2xl font-bold text-white" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "26px" }}>{card4.title}</h3>
             <p className="mb-3 text-[13px] leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif", color: "rgba(255,255,255,0.70)" }}>{card4.description}</p>
             <ul className="space-y-1.5">
@@ -162,28 +169,29 @@ export default function BentoProductSection({ categories }: { categories: Catego
                 </li>
               ))}
             </ul>
-            <Link to="/products" className="mt-3 inline-block text-sm font-medium hover:underline" style={{ color: GOLD }}>View Products →</Link>
+            <span className="mt-3 inline-block text-sm font-medium group-hover:underline" style={{ color: GOLD }}>View Products →</span>
             <div className="absolute bottom-4 right-4 h-[90px] w-[90px] overflow-hidden rounded-full">
-              <img src={BENTO_IMAGES.teether} alt="Teether" className="h-full w-full object-cover" loading="lazy" />
+              <img src={BENTO_IMAGES.teether} alt="Teether" className="h-full w-full object-contain" loading="lazy" />
             </div>
-          </div>
+          </Link>
 
           {/* CARD 5 — Oral Hygiene: col 9-12, row 3 */}
-          <div
-            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-1.5 ${visible ? "bento-visible" : ""}`}
+          <Link
+            to={CARD_LINKS[4]}
+            className={`bento-cell group relative overflow-hidden rounded-[24px] p-9 transition-all duration-300 hover:-translate-y-1.5 no-underline ${visible ? "bento-visible" : ""}`}
             style={{
               gridColumn: "9 / 13", gridRow: "3 / 4", backgroundColor: NAVY,
               background: `radial-gradient(circle at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%), ${NAVY}`,
               transitionDelay: visible ? STAGGER_DELAYS[4] : undefined, border: "1px solid transparent",
+              display: "block",
             }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = GOLD; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "transparent"; }}
           >
-            <div className="absolute right-0 top-0 bottom-0 w-[45%] opacity-15">
-              <img src={BENTO_IMAGES.oral} alt="" className="h-full w-full object-cover" loading="lazy" />
+            <div className="absolute right-0 top-0 bottom-0 w-[50%] flex items-end justify-center overflow-hidden opacity-20">
+              <img src={BENTO_IMAGES.oral} alt="" className="h-[85%] w-auto object-contain object-bottom" loading="lazy" />
             </div>
             <div className="relative z-10">
-              <SmilePlus className="mb-3 h-7 w-7" style={{ color: GOLD }} />
               <h3 className="mb-2 text-2xl font-bold text-white" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "26px" }}>{card5.title}</h3>
               <p className="mb-3 text-[13px] leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif", color: "rgba(255,255,255,0.70)" }}>{card5.description}</p>
               <ul className="space-y-1.5">
@@ -193,20 +201,20 @@ export default function BentoProductSection({ categories }: { categories: Catego
                   </li>
                 ))}
               </ul>
-              <Link to="/products" className="mt-3 inline-block text-sm font-medium hover:underline" style={{ color: GOLD }}>View Products →</Link>
+              <span className="mt-3 inline-block text-sm font-medium group-hover:underline" style={{ color: GOLD }}>View Products →</span>
             </div>
-          </div>
+          </Link>
 
           {/* CARD 6 — Baby Care & Safety: col 1-12, row 4 */}
-          <div
-            className={`bento-cell group relative overflow-hidden rounded-[24px] bg-white p-9 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${visible ? "bento-visible" : ""}`}
-            style={{ gridColumn: "1 / 13", gridRow: "4 / 5", border: "2px solid rgba(201,168,76,0.25)", transitionDelay: visible ? STAGGER_DELAYS[5] : undefined }}
+          <Link
+            to={CARD_LINKS[5]}
+            className={`bento-cell group relative overflow-hidden rounded-[24px] bg-white p-9 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg no-underline ${visible ? "bento-visible" : ""}`}
+            style={{ gridColumn: "1 / 13", gridRow: "4 / 5", border: "2px solid rgba(201,168,76,0.25)", transitionDelay: visible ? STAGGER_DELAYS[5] : undefined, display: "block" }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = GOLD; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(201,168,76,0.25)"; }}
           >
             <div className="relative z-10 grid items-center gap-8 md:grid-cols-[30%_35%_35%]">
               <div>
-                <Shield className="mb-3 h-8 w-8" style={{ color: GOLD }} />
                 <h3 className="text-2xl font-bold" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "32px", color: NAVY }}>{card6.title}</h3>
               </div>
               <div>
@@ -223,7 +231,7 @@ export default function BentoProductSection({ categories }: { categories: Catego
                 <img src={BENTO_IMAGES.babyCare} alt="Baby care" className="h-full w-full object-cover" loading="lazy" style={{ borderRadius: 16 }} />
               </div>
             </div>
-          </div>
+          </Link>
         </div>
 
         <div className="flex justify-center pt-6">
