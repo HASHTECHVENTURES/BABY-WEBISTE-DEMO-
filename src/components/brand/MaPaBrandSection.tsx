@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 const NAVY = "#1A1F36";
 const GOLD = "#C9A84C";
 const CREAM = "#FDF8F4";
-const MAIN_IMAGE = "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600";
+
+import heroMotherBaby from "@/assets/hero-mother-baby.jpg";
+import heroMotherBaby2 from "@/assets/hero-mother-baby-2.png";
 const SMALL_IMAGE = "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300";
 
 const TRUST_PILLS = ["BIS Certified", "Safety Tested", "Since 1966"];
@@ -66,7 +68,7 @@ export default function MaPaBrandSection() {
             />
             <div ref={mainImgRef} className="relative z-10 transition-transform duration-100 will-change-transform">
               <div className="relative overflow-hidden rounded-[32px]" style={{ height: 560, boxShadow: "0 24px 48px rgba(45, 27, 30, 0.12)" }}>
-                <img src={MAIN_IMAGE} alt="MA & PA lifestyle — mother and baby" className="h-full w-full object-cover" loading="lazy" />
+                <img src={heroMotherBaby} alt="MA & PA lifestyle — mother and baby" className="h-full w-full object-cover" loading="lazy" />
               </div>
               <div className="mapa-float-card absolute right-4 top-6 z-20 flex items-center gap-2 rounded-2xl bg-white px-5 py-3 shadow-lg" style={{ borderRadius: 16 }}>
                 <Heart className="h-5 w-5 shrink-0" style={{ color: GOLD }} aria-hidden />
@@ -103,11 +105,7 @@ export default function MaPaBrandSection() {
             className="font-serif text-4xl font-bold leading-tight md:text-5xl"
             style={{ fontFamily: "'Playfair Display', serif", fontSize: "52px", color: NAVY }}
           >
-            Meet MA &amp; PA —
-            <br />
-            Where Every First
-            <br />
-            Feels Special.
+            Meet MA &amp; PA — Where Every First Feels Special.
           </h2>
 
           <div className="h-1 rounded-full" style={{ width: 60, backgroundColor: GOLD }} />
