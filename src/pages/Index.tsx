@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import {
   Award, ShieldCheck, Globe, Factory, Baby,
-  ArrowRight, Check, Download,
-} from "lucide-react";
+  ArrowRight, Check, Download } from
+"lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import HeroSection from "@/components/hero/HeroSection";
@@ -16,74 +16,74 @@ import ctaBgImg from "@/assets/cta-handshake.jpg";
 /*  TRUST BAR DATA                                                     */
 /* ------------------------------------------------------------------ */
 const trustBadges = [
-  { icon: Award, label: "Est. 1966" },
-  { icon: ShieldCheck, label: "ISO Certified" },
-  { icon: ShieldCheck, label: "BIS Certified" },
-  { icon: Factory, label: "OEM / ODM Factory" },
-  { icon: Globe, label: "50+ Export Countries" },
-];
+{ icon: Award, label: "Est. 1966" },
+{ icon: ShieldCheck, label: "ISO Certified" },
+{ icon: ShieldCheck, label: "BIS Certified" },
+{ icon: Factory, label: "OEM / ODM Factory" },
+{ icon: Globe, label: "50+ Export Countries" }];
+
 
 /* ------------------------------------------------------------------ */
 /*  PRODUCT CATEGORIES                                                 */
 /* ------------------------------------------------------------------ */
 const productCategories = [
-  {
-    emoji: "🍼",
-    title: "Feeding Bottles",
-    description: "Designed to mimic natural breastfeeding — safe, comfortable and trusted by mothers since 1966.",
-    features: ["BPA Free & Food Grade Material", "Wide Neck & Standard Neck options", "Anti-Colic Design", "Available in Glass & Plastic"],
-  },
-  {
-    emoji: "🥤",
-    title: "Sipper & Training Cups",
-    description: "From baby's first sip to independent drinking — we have every stage covered.",
-    features: ["Leak Proof Design", "Soft & Hard Spout options", "Easy Grip Handles", "BPA Free"],
-  },
-  {
-    emoji: "🤱",
-    title: "Breast Pumps & Accessories",
-    description: "Supporting every mother's feeding journey with gentle, effective and easy to use products.",
-    features: ["Compact Silicone Breast Pumps", "Manual & Easy Squeeze Design", "Soft & Skin Friendly Material", "Includes Nipple Shield & Puller"],
-  },
-  {
-    emoji: "🧸",
-    title: "Teethers & Soothers",
-    description: "Soothing sore gums safely — made from soft food grade silicone for happy babies.",
-    features: ["100% Food Grade Silicone", "Multiple Fun Shapes & Colors", "Water Filled & Standard options", "Easy to Hold & Clean"],
-  },
-  {
-    emoji: "🦷",
-    title: "Oral Hygiene",
-    description: "Building healthy habits from day one — gentle oral care products made for tiny mouths.",
-    features: ["Silicone Finger Toothbrush", "Orthodontic & Rounded Pacifiers", "Tongue Cleaners for Kids", "Standard & Wide Neck Nipples"],
-  },
-  {
-    emoji: "🧴",
-    title: "Baby Care & Safety",
-    description: "Everything a parent needs to keep their little one safe, clean and comfortable every day.",
-    features: ["Baby Nail Clippers", "Silicone Nasal Aspirator", "Medicine Dropper & Spoon", "Safety Socket Plug Guards"],
-  },
-];
+{
+  emoji: "🍼",
+  title: "Feeding Bottles",
+  description: "Designed to mimic natural breastfeeding — safe, comfortable and trusted by mothers since 1966.",
+  features: ["BPA Free & Food Grade Material", "Wide Neck & Standard Neck options", "Anti-Colic Design", "Available in Glass & Plastic"]
+},
+{
+  emoji: "🥤",
+  title: "Sipper & Training Cups",
+  description: "From baby's first sip to independent drinking — we have every stage covered.",
+  features: ["Leak Proof Design", "Soft & Hard Spout options", "Easy Grip Handles", "BPA Free"]
+},
+{
+  emoji: "🤱",
+  title: "Breast Pumps & Accessories",
+  description: "Supporting every mother's feeding journey with gentle, effective and easy to use products.",
+  features: ["Compact Silicone Breast Pumps", "Manual & Easy Squeeze Design", "Soft & Skin Friendly Material", "Includes Nipple Shield & Puller"]
+},
+{
+  emoji: "🧸",
+  title: "Teethers & Soothers",
+  description: "Soothing sore gums safely — made from soft food grade silicone for happy babies.",
+  features: ["100% Food Grade Silicone", "Multiple Fun Shapes & Colors", "Water Filled & Standard options", "Easy to Hold & Clean"]
+},
+{
+  emoji: "🦷",
+  title: "Oral Hygiene",
+  description: "Building healthy habits from day one — gentle oral care products made for tiny mouths.",
+  features: ["Silicone Finger Toothbrush", "Orthodontic & Rounded Pacifiers", "Tongue Cleaners for Kids", "Standard & Wide Neck Nipples"]
+},
+{
+  emoji: "🧴",
+  title: "Baby Care & Safety",
+  description: "Everything a parent needs to keep their little one safe, clean and comfortable every day.",
+  features: ["Baby Nail Clippers", "Silicone Nasal Aspirator", "Medicine Dropper & Spoon", "Safety Socket Plug Guards"]
+}];
+
 
 /* ------------------------------------------------------------------ */
 /*  STATS DATA                                                         */
 /* ------------------------------------------------------------------ */
 const stats = [
-  { value: 58, suffix: "+", label: "Years of Manufacturing" },
-  { value: 3, suffix: "", label: "Production Facilities" },
-  { value: 50, suffix: "+", label: "Export Countries" },
-  { value: 4, suffix: "", label: "International Certifications" },
-];
+{ value: 58, suffix: "+", label: "Years of Manufacturing" },
+{ value: 3, suffix: "", label: "Production Facilities" },
+{ value: 50, suffix: "+", label: "Export Countries" },
+{ value: 4, suffix: "", label: "International Certifications" }];
+
 
 const certBadges = ["ISO 9001 : 2015", "BIS Certified", "CE Marking", "FDA Compliant"];
 
 const exportCountries = [
-  { flag: "🇸🇦", name: "Middle East" },
-  { flag: "🇺🇸", name: "USA" },
-  { flag: "🇮🇱", name: "Israel" },
-  { flag: "🇷🇺", name: "Russia" },
-  { flag: "🇿🇦", name: "South Africa" },
-];
+{ flag: "🇸🇦", name: "Middle East" },
+{ flag: "🇺🇸", name: "USA" },
+{ flag: "🇮🇱", name: "Israel" },
+{ flag: "🇷🇺", name: "Russia" },
+{ flag: "🇿🇦", name: "South Africa" }];
+
 
 /* ------------------------------------------------------------------ */
 /*  COUNT-UP HOOK                                                      */
@@ -121,7 +121,7 @@ function useCountUp(target: number, duration = 1200) {
 /* ------------------------------------------------------------------ */
 /*  STAT CARD                                                          */
 /* ------------------------------------------------------------------ */
-const StatCard = ({ value, suffix, label }: { value: number; suffix: string; label: string }) => {
+const StatCard = ({ value, suffix, label }: {value: number;suffix: string;label: string;}) => {
   const { count, ref } = useCountUp(value);
   return (
     <div ref={ref} className="text-center space-y-2">
@@ -129,8 +129,8 @@ const StatCard = ({ value, suffix, label }: { value: number; suffix: string; lab
         {count}{suffix}
       </p>
       <p className="text-sm text-primary-foreground/70">{label}</p>
-    </div>
-  );
+    </div>);
+
 };
 
 /* ------------------------------------------------------------------ */
@@ -146,12 +146,12 @@ const Index = () => {
       <section className="border-y border-border bg-secondary">
         <div className="container py-5">
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-            {trustBadges.map((b) => (
-              <div key={b.label} className="flex items-center gap-2 text-muted-foreground">
+            {trustBadges.map((b) =>
+            <div key={b.label} className="flex items-center gap-2 text-muted-foreground">
                 <b.icon className="h-4 w-4 text-primary" />
                 <span className="text-xs font-semibold uppercase tracking-wider">{b.label}</span>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -169,8 +169,8 @@ const Index = () => {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {productCategories.map((cat) => (
-              <Card key={cat.title} className="border bg-card shadow-sm transition-shadow hover:shadow-md">
+            {productCategories.map((cat) =>
+            <Card key={cat.title} className="border bg-card shadow-sm transition-shadow hover:shadow-md">
                 <CardContent className="flex flex-col gap-4 p-6">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">{cat.emoji}</span>
@@ -178,12 +178,12 @@ const Index = () => {
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed">{cat.description}</p>
                   <ul className="space-y-1.5">
-                    {cat.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    {cat.features.map((f) =>
+                  <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                         {f}
                       </li>
-                    ))}
+                  )}
                   </ul>
                   <Button asChild variant="outline" size="sm" className="mt-auto w-fit gap-1.5">
                     <Link to="/products">
@@ -192,17 +192,17 @@ const Index = () => {
                   </Button>
                 </CardContent>
               </Card>
-            ))}
+            )}
           </div>
 
-          <div className="text-center pt-4">
-            <Button asChild size="lg" className="gap-2">
-              <Link to="/products">
-                <Download className="h-4 w-4" />
-                Download Full Catalogue
-              </Link>
-            </Button>
-          </div>
+          
+
+
+
+
+
+
+          
         </div>
       </section>
 
@@ -217,12 +217,12 @@ const Index = () => {
             We manufacture under your brand name with full customization — packaging, colors, and design.
           </p>
           <ul className="mx-auto flex flex-col items-center gap-3 pt-2">
-            {["Custom Branding & Private Label", "Bulk Orders Welcome", "International Export Ready"].map((item) => (
-              <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
+            {["Custom Branding & Private Label", "Bulk Orders Welcome", "International Export Ready"].map((item) =>
+            <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Check className="h-4 w-4 text-primary" />
                 {item}
               </li>
-            ))}
+            )}
           </ul>
           <div className="pt-4">
             <Button asChild size="lg">
@@ -239,9 +239,9 @@ const Index = () => {
             Decades of Trust in Every Number.
           </h2>
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((s) => (
-              <StatCard key={s.label} {...s} />
-            ))}
+            {stats.map((s) =>
+            <StatCard key={s.label} {...s} />
+            )}
           </div>
         </div>
       </section>
@@ -255,8 +255,8 @@ const Index = () => {
               alt="MA & PA baby care product range display"
               className="h-full w-full object-cover"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
+            
           </div>
           <div className="space-y-6">
             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
@@ -287,14 +287,14 @@ const Index = () => {
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            {certBadges.map((label) => (
-              <div
-                key={label}
-                className="flex h-20 items-center justify-center rounded-lg border bg-card px-8 shadow-sm"
-              >
+            {certBadges.map((label) =>
+            <div
+              key={label}
+              className="flex h-20 items-center justify-center rounded-lg border bg-card px-8 shadow-sm">
+              
                 <span className="text-sm font-semibold tracking-wide text-foreground">{label}</span>
               </div>
-            ))}
+            )}
           </div>
           <div className="pt-4">
             <Button asChild variant="outline">
@@ -317,11 +317,11 @@ const Index = () => {
               worldwide to deliver reliable, high-quality baby care solutions.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
-              {exportCountries.map((c) => (
-                <span key={c.name} className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              {exportCountries.map((c) =>
+              <span key={c.name} className="flex items-center gap-1.5 text-sm text-muted-foreground">
                   <span className="text-lg">{c.flag}</span> {c.name}
                 </span>
-              ))}
+              )}
             </div>
             <Button asChild variant="outline" className="mt-4">
               <Link to="/export">Explore Export Opportunities</Link>
@@ -333,8 +333,8 @@ const Index = () => {
               alt="World map highlighting BRW export markets"
               className="h-full w-full object-contain"
               loading="lazy"
-              decoding="async"
-            />
+              decoding="async" />
+            
           </div>
         </div>
       </section>
@@ -361,15 +361,15 @@ const Index = () => {
               size="lg"
               variant="outline"
               className="border-white/40 bg-transparent text-white hover:bg-white/10 w-full xs:w-auto min-h-[44px] touch-manipulation"
-              asChild
-            >
+              asChild>
+              
               <Link to="/contact">Request OEM/ODM Quote</Link>
             </Button>
           </div>
         </div>
       </section>
-    </>
-  );
+    </>);
+
 };
 
 export default Index;
