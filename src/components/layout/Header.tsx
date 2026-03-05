@@ -10,10 +10,6 @@ const navLinks = [
   { label: "About BRW", to: "/about" },
   { label: "Our Brand – MA & PA", to: "/brand" },
   { label: "Products", to: "/products" },
-  { label: "Oral Hygiene", to: "/oral-hygiene" },
-  { label: "Manufacturing", to: "/manufacturing" },
-  { label: "Certifications", to: "/certifications" },
-  { label: "Export", to: "/export" },
   { label: "Parenting Guide", to: "/parenting-guide" },
   { label: "Contact", to: "/contact" },
 ];
