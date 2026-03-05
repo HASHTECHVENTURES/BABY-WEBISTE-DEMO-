@@ -12,7 +12,6 @@ const CONTACT_ITEMS = [
   { icon: MessageCircle, label: "WhatsApp Us", href: "https://wa.me/910000000000" },
 ];
 
-/** 20 random-ish positions for floating dots (percent) */
 const PARTICLE_POSITIONS = [
   [8, 12], [22, 8], [88, 15], [15, 45], [75, 38], [92, 55], [5, 72], [45, 18],
   [55, 82], [28, 65], [82, 28], [38, 42], [62, 58], [12, 88], [95, 75], [50, 5],
@@ -46,7 +45,7 @@ export default function CtaSection() {
       ref={sectionRef}
       className="relative overflow-hidden py-[140px]"
       style={{
-        backgroundColor: "#FFFFFF",
+        backgroundColor: NAVY,
         opacity: visible ? 1 : 0.82,
         transform: visible ? "scale(1)" : "scale(0.95)",
         transition: "opacity 0.8s ease-out, transform 0.8s ease-out",
@@ -74,13 +73,21 @@ export default function CtaSection() {
             width: 6,
             height: 6,
             background: GOLD,
-            opacity: 0.15,
+            opacity: 0.12,
             animationDelay: `${i * 0.3}s`,
           }}
         />
       ))}
 
       <div className="container relative z-10 text-center">
+        {/* Tag */}
+        <span
+          className="mb-6 inline-block uppercase tracking-[0.3em]"
+          style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: GOLD }}
+        >
+          WORK WITH US
+        </span>
+
         {/* Kinetic heading */}
         <div className="mx-auto max-w-4xl">
           <h2
@@ -88,7 +95,7 @@ export default function CtaSection() {
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontSize: "80px",
-              color: NAVY,
+              color: "#FFFFFF",
             }}
           >
             <span
@@ -129,7 +136,7 @@ export default function CtaSection() {
             className="mx-auto mt-6 overflow-hidden transition-all duration-[800ms] ease-out"
             style={{
               width: lineVisible ? 120 : 0,
-              borderBottom: "3px solid #c9a84c",
+              borderBottom: `3px solid ${GOLD}`,
               transitionDelay: "0.8s",
             }}
           />
@@ -138,7 +145,7 @@ export default function CtaSection() {
             className="mx-auto mt-8 max-w-[600px] text-[17px] leading-[1.9]"
             style={{
               fontFamily: "'DM Sans', sans-serif",
-              color: "#4A5568",
+              color: "rgba(255,255,255,0.70)",
             }}
           >
             Whether you are a distributor, retailer, or international partner —
@@ -147,15 +154,16 @@ export default function CtaSection() {
         </div>
 
         {/* Buttons */}
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <div className="mt-10 flex flex-wrap justify-center gap-5">
           <Button
             asChild
             className="cta-btn-distributor rounded-full px-12 py-5 text-base font-medium transition-all duration-300"
             style={{
-              backgroundColor: NAVY,
-              color: GOLD,
+              backgroundColor: GOLD,
+              color: NAVY,
               padding: "20px 48px",
               fontFamily: "'DM Sans', sans-serif",
+              fontSize: "15px",
             }}
           >
             <Link to="/export">Become a Distributor</Link>
@@ -166,9 +174,11 @@ export default function CtaSection() {
             className="cta-btn-oem rounded-full border-2 px-12 py-5 text-base font-medium transition-all duration-300"
             style={{
               borderColor: GOLD,
-              color: NAVY,
+              color: "#FFFFFF",
+              backgroundColor: "transparent",
               padding: "20px 48px",
               fontFamily: "'DM Sans', sans-serif",
+              fontSize: "15px",
             }}
           >
             <Link to="/contact">Request OEM/ODM Quote</Link>
@@ -194,7 +204,7 @@ export default function CtaSection() {
                 style={{
                   fontFamily: "'DM Sans', sans-serif",
                   fontSize: "14px",
-                  color: NAVY,
+                  color: "rgba(255,255,255,0.70)",
                 }}
               >
                 <item.icon className="h-4 w-4" style={{ color: GOLD }} aria-hidden />
