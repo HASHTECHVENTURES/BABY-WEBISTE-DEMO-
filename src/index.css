@@ -364,7 +364,7 @@
 .bento-product-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 1rem;
+  gap: 20px;
 }
 
 @media (max-width: 768px) {
@@ -416,7 +416,7 @@
 
 .mapa-cta:hover {
   background-color: #c9a84c !important;
-  color: #2d1b1e !important;
+  color: #1a1f36 !important;
 }
 
 /* ── Certifications section ── */
@@ -527,9 +527,33 @@
 .cta-btn-distributor:hover {
   background: #c9a84c !important;
   color: #1a1f36 !important;
+  transform: scale(1.03);
+  box-shadow: 0 20px 40px rgba(201, 168, 76, 0.35);
 }
 .cta-btn-oem:hover {
-  background: #1a1f36 !important;
-  color: white !important;
-  border-color: #1a1f36 !important;
+  background: #c9a84c !important;
+  color: #1a1f36 !important;
+  border-color: #c9a84c !important;
+}
+
+/* ── Footer link hover ── */
+.footer-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #c9a84c;
+  transition: width 0.2s ease;
+}
+.footer-link:hover {
+  color: #c9a84c !important;
+}
+.footer-link:hover::after {
+  width: 100%;
 }

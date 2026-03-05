@@ -2,15 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  ComposableMap,
+  Geographies,
+  Geography,
+  Marker,
+} from "react-simple-maps";
 
-const MAP_IMAGE = "https://images.unsplash.com/photo-1589519160732-576f165b9aad?w=1400";
 const GOLD = "#C9A84C";
 const NAVY = "#1A1F36";
+const CREAM = "#FDF8F4";
+
+const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 const COUNTRIES = [
   { flag: "🇸🇦", name: "Middle East" },
@@ -20,28 +22,24 @@ const COUNTRIES = [
   { flag: "🇿🇦", name: "South Africa" },
 ];
 
-/** Approximate % position on a typical world map (left%, top%) */
-const DOT_POSITIONS: { left: number; top: number }[] = [
-  { left: 72, top: 42 },
-  { left: 18, top: 38 },
-  { left: 56, top: 42 },
-  { left: 64, top: 22 },
-  { left: 56, top: 72 },
+const MARKERS: { name: string; coordinates: [number, number] }[] = [
+  { name: "Middle East", coordinates: [45, 24] },
+  { name: "USA", coordinates: [-97, 38] },
+  { name: "Israel", coordinates: [35, 31] },
+  { name: "Russia", coordinates: [105, 61] },
+  { name: "South Africa", coordinates: [25, -29] },
 ];
 
 export default function ExportSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLDivElement>(null);
-  const pillsRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [hoveredMarker, setHoveredMarker] = useState<string | null>(null);
 
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
-      },
+      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
       { threshold: 0.15 }
     );
     observer.observe(el);
@@ -49,134 +47,125 @@ export default function ExportSection() {
   }, []);
 
   return (
-    <TooltipProvider delayDuration={0}>
-      <section
-        ref={sectionRef}
-        className="relative min-h-[90vh] w-full overflow-hidden py-20 md:min-h-screen md:py-28"
-      >
-        {/* Full background map */}
-        <div className="absolute inset-0">
-          <img
-            src={MAP_IMAGE}
-            alt=""
-            className="h-full w-full object-cover object-center"
-            loading="lazy"
-          />
+    <section ref={sectionRef} style={{ backgroundColor: CREAM, padding: "120px 0" }}>
+      <div className="container">
+        <div className="grid items-center gap-12 lg:grid-cols-[40fr_60fr] lg:gap-16">
+          {/* LEFT — Text */}
           <div
-            className="absolute inset-0"
-            style={{ background: "rgba(10,15,40,0.82)" }}
-          />
-        </div>
-
-        {/* Pulsing gold dots on map */}
-        {COUNTRIES.map((c, i) => (
-          <Tooltip key={c.name}>
-            <TooltipTrigger asChild>
-              <div
-                className="export-dot absolute z-20 cursor-default"
-                style={{
-                  left: `${DOT_POSITIONS[i].left}%`,
-                  top: `${DOT_POSITIONS[i].top}%`,
-                  transform: "translate(-50%, -50%)",
-                }}
-                aria-label={c.name}
-              >
-                <span className="export-dot-pulse export-dot-pulse-1" />
-                <span className="export-dot-pulse export-dot-pulse-2" />
-                <span className="export-dot-core" />
-              </div>
-            </TooltipTrigger>
-            <TooltipContent
-              side="top"
-              className="border-0 bg-white/95 px-4 py-2 text-sm font-medium text-[#1A1F36] shadow-lg"
-            >
-              {c.name}
-            </TooltipContent>
-          </Tooltip>
-        ))}
-
-        {/* Content over map */}
-        <div className="container relative z-10 flex min-h-[80vh] flex-col items-center justify-between py-12 md:min-h-[85vh]">
-          {/* Top — heading */}
-          <div
-            ref={headingRef}
-            className="mx-auto max-w-3xl text-center"
             style={{
               opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(-30px)",
+              transform: visible ? "translateX(0)" : "translateX(-40px)",
               transition: "opacity 0.8s ease-out, transform 0.8s ease-out",
             }}
           >
-            <span
-              className="inline-block uppercase tracking-[0.2em]"
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "12px",
-                color: GOLD,
-              }}
-            >
-              Global Presence
+            <span className="inline-block uppercase tracking-[0.3em]" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: GOLD }}>
+              GLOBAL PRESENCE
             </span>
-            <h2
-              className="mt-4 font-serif text-4xl font-semibold leading-tight text-white md:text-5xl"
-              style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "56px",
-              }}
-            >
-              Trusted Across 50+ Countries.
-              <br />
-              Loved by Millions of Babies.
+            <h2 className="mt-4 text-4xl font-semibold leading-tight md:text-5xl" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "52px", color: NAVY }}>
+              Trusted Across 50+ Countries.<br />Loved by Millions of Babies.
             </h2>
-            <div
-              className="mx-auto mt-4 h-0.5 rounded-full"
-              style={{ width: 60, backgroundColor: GOLD }}
-            />
-          </div>
+            <div className="mt-4 h-1 rounded-full" style={{ width: 60, backgroundColor: GOLD }} />
+            <p className="mt-6 max-w-md text-base leading-[1.9]" style={{ fontFamily: "'DM Sans', sans-serif", color: "#4A5568" }}>
+              Borivli Rubber Works proudly exports infant feeding and baby care products to key international markets. We partner with distributors worldwide to deliver reliable, high-quality solutions.
+            </p>
 
-          {/* Bottom — country pills + button */}
-          <div className="flex w-full flex-col items-center gap-8">
-            <div
-              ref={pillsRef}
-              className="flex flex-wrap justify-center gap-3"
-            >
+            {/* Country pills */}
+            <div className="mt-8 flex flex-col gap-3">
               {COUNTRIES.map((c, i) => (
                 <span
                   key={c.name}
-                  className="export-pill rounded-full border px-6 py-2.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-300"
+                  className="export-pill inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium transition-all duration-300"
                   style={{
-                    backgroundColor: "rgba(255,255,255,0.10)",
-                    borderColor: GOLD,
-                    borderWidth: "1px",
+                    border: "1px solid rgba(201,168,76,0.4)",
                     fontFamily: "'DM Sans', sans-serif",
-                    fontSize: "14px",
+                    color: NAVY,
                     opacity: visible ? 1 : 0,
                     transform: visible ? "translateY(0)" : "translateY(24px)",
-                    transition: `opacity 0.5s ease-out, transform 0.5s ease-out, background 0.3s, color 0.3s`,
+                    transition: "opacity 0.5s ease-out, transform 0.5s ease-out, background 0.3s, color 0.3s",
                     transitionDelay: visible ? `${0.1 * i + 0.2}s` : "0s",
                   }}
                 >
-                  <span className="mr-2">{c.flag}</span>
+                  <span>{c.flag}</span>
                   {c.name}
                 </span>
               ))}
             </div>
-            <Button
-              asChild
-              variant="outline"
-              className="export-map-cta rounded-full border-2 font-medium transition-all duration-300"
-              style={{
-                borderColor: GOLD,
-                color: "white",
-                padding: "16px 40px",
-                fontFamily: "'DM Sans', sans-serif",
-              }}
+
+            <div className="mt-8">
+              <Button
+                asChild
+                className="rounded-full font-medium transition-all duration-300 hover:scale-[1.02]"
+                style={{ backgroundColor: NAVY, color: "#FFFFFF", padding: "16px 40px" }}
+              >
+                <Link to="/export">Explore Export Opportunities →</Link>
+              </Button>
+            </div>
+          </div>
+
+          {/* RIGHT — World Map */}
+          <div
+            style={{
+              opacity: visible ? 1 : 0,
+              transition: "opacity 0.8s ease-out",
+              transitionDelay: "0.2s",
+            }}
+          >
+            <ComposableMap
+              projection="geoMercator"
+              projectionConfig={{ scale: 120, center: [20, 20] }}
+              style={{ width: "100%", height: "auto" }}
             >
-              <Link to="/export">Explore Export Opportunities →</Link>
-            </Button>
+              <Geographies geography={geoUrl}>
+                {({ geographies }) =>
+                  geographies.map((geo) => (
+                    <Geography
+                      key={geo.rsmKey}
+                      geography={geo}
+                      fill="rgba(26,31,54,0.08)"
+                      stroke="rgba(201,168,76,0.3)"
+                      strokeWidth={0.5}
+                      style={{
+                        default: { outline: "none" },
+                        hover: { outline: "none", fill: "rgba(26,31,54,0.12)" },
+                        pressed: { outline: "none" },
+                      }}
+                    />
+                  ))
+                }
+              </Geographies>
+              {MARKERS.map((marker) => (
+                <Marker
+                  key={marker.name}
+                  coordinates={marker.coordinates}
+                  onMouseEnter={() => setHoveredMarker(marker.name)}
+                  onMouseLeave={() => setHoveredMarker(null)}
+                >
+                  {/* Pulse ring */}
+                  <circle r={12} fill="none" stroke={GOLD} strokeWidth={1.5} opacity={0.6}>
+                    <animate attributeName="r" from="5" to="18" dur="2s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" from="1" to="0" dur="2s" repeatCount="indefinite" />
+                  </circle>
+                  {/* Core dot */}
+                  <circle r={5} fill={GOLD} />
+                  {/* Tooltip */}
+                  {hoveredMarker === marker.name && (
+                    <g>
+                      <rect x={-40} y={-35} width={80} height={24} rx={8} fill={NAVY} />
+                      <text
+                        textAnchor="middle"
+                        y={-18}
+                        style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "12px", fill: "#fff" }}
+                      >
+                        {marker.name}
+                      </text>
+                    </g>
+                  )}
+                </Marker>
+              ))}
+            </ComposableMap>
           </div>
         </div>
-      </section>
-    </TooltipProvider>
+      </div>
+    </section>
   );
 }

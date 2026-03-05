@@ -57,8 +57,8 @@ export default function CertificationsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-[120px]"
-      style={{ backgroundColor: NAVY }}
+      className="relative"
+      style={{ backgroundColor: NAVY, padding: "120px 0" }}
     >
       {/* Subtle background image */}
       <div

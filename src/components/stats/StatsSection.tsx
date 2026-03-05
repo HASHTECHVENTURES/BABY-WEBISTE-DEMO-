@@ -58,7 +58,7 @@ export default function StatsSection() {
       ref={sectionRef}
       className="relative overflow-hidden border-t border-b py-16 md:py-[100px]"
       style={{
-        backgroundColor: "#000000",
+        backgroundColor: "#1A1F36",
         borderColor: GOLD,
       }}
     >
