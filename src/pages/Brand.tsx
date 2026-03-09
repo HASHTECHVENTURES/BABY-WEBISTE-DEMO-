@@ -217,7 +217,7 @@ const Brand = () => {
               >
                 <Heart className="h-5 w-5" style={{ color: GOLD }} />
                 <span style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: PLUM }}>
-                  Trusted by Mothers
+                  Trusted by 1000s of Mothers
                 </span>
               </div>
             </div>

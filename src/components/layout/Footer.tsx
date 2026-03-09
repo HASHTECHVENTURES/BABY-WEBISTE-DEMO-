@@ -70,14 +70,6 @@ const Footer = () => {
             >
               Because your baby isn't just a customer — they are our inspiration.
             </p>
-            <div className="mt-4 h-[90px] w-full max-w-[180px] overflow-hidden rounded-xl" style={{ opacity: 0.55 }}>
-              <img
-                src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=200"
-                alt="Baby lifestyle"
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
-            </div>
           </div>
 
           {/* COL 2 — Quick Links */}

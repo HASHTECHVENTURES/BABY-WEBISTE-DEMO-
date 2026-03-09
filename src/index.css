@@ -391,6 +391,112 @@
   transform: translateY(0);
 }
 
+/* ── Apple-style bento grid ── */
+.bento-apple-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .bento-apple-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-apple-grid .bento-apple-cell {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+}
+
+.bento-apple-cell {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-apple-cell.bento-apple-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bento-apple-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 28px;
+}
+
+.bento-apple-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1.5px rgba(201, 168, 76, 0.5);
+}
+
+.bento-apple-card-light:hover {
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1.5px rgba(201, 168, 76, 0.5);
+}
+
+/* Card 1 — diagonal cut + gradient fade */
+.bento-card-1-img-wrap {
+  clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+.bento-card-1-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Card 2 — sipper image multiply blend */
+.bento-card-2-sipper {
+  mix-blend-mode: multiply;
+}
+
+/* Card 4 — teether: multiply blend, no white box; darker green card */
+.bento-teether-img {
+  mix-blend-mode: multiply;
+  background: transparent;
+}
+.bento-teether-img.fallback-blend {
+  mix-blend-mode: luminosity;
+  opacity: 0.95;
+}
+
+/* View Products link — consistent style + arrow hover */
+.bento-view-link {
+  color: #c9a84c;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.bento-view-link .bento-view-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.bento-apple-card:hover .bento-view-arrow {
+  transform: translateX(4px);
+}
+.bento-view-link-light {
+  color: #1a1f36;
+}
+
+/* Dark cards — inner shadow */
+.bento-card-dark {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.bento-catalogue-btn:hover {
+  background-color: #c9a84c !important;
+  color: #1a1f36 !important;
+}
+
 /* ── OEM/ODM full-screen split ── */
 @media (min-width: 1024px) {
   .oem-odm-left {
