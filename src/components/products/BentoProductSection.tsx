@@ -261,7 +261,7 @@ export default function BentoProductSection({ categories }: { categories: Catego
             }}
           >
             <div className="bento-card-dark flex h-full min-h-[420px] flex-col overflow-hidden rounded-[28px] bg-[#1A3A2A] p-9">
-              <div className="flex flex-col" style={{ flex: "0 0 45%" }}>
+              <div className="flex shrink-0 flex-col" style={{ flex: "0 0 45%" }}>
                 <Package className="mb-3 h-6 w-6" style={{ color: GOLD }} aria-hidden />
                 <h3
                   className="mb-2 font-serif text-white"
@@ -276,13 +276,12 @@ export default function BentoProductSection({ categories }: { categories: Catego
                   {c4.description}
                 </p>
               </div>
-              <div className="flex min-h-0 flex-1 items-center justify-center" style={{ flex: "1 1 55%" }}>
+              <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden py-4">
                 <img
                   src={bentoTeether}
                   alt="Teethers"
-                  className="bento-teether-card4 block w-[70%] object-contain"
+                  className="bento-teether-card4 max-h-full max-w-[70%] object-contain"
                   style={{
-                    margin: "24px auto 0",
                     mixBlendMode: "normal",
                     opacity: 1,
                     filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.35))",
