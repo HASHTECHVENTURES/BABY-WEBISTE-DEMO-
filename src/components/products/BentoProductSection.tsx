@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 import bentoFeedingBottle from "@/assets/bento-feeding-bottle-hero.png";
 import bentoSipperCup from "@/assets/bento-sipper-cup.png";
-import bentoTeether from "@/assets/bento-teether.png";
+import bentoTeether from "@/assets/bento-teether-colorful.png";
 
 const GOLD = "#c9a84c";
 const NAVY = "#1A1F36";
