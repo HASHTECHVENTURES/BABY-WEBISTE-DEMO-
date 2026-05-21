@@ -95,8 +95,8 @@ const ParentingGuide = () => {
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {article.description}
                   </p>
-                  <Button variant="outline" size="sm" className="mt-2" disabled>
-                    Coming Soon
+                  <Button variant="outline" size="sm" className="mt-2" asChild>
+                    <Link to="/contact">Learn More</Link>
                   </Button>
                 </CardContent>
               </Card>
